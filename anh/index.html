@@ -50,6 +50,13 @@ footer{font-size:.83rem;color:var(--mute);padding:28px 0 40px}
 #burger{display:none;border:1px solid var(--line);background:#fff;border-radius:8px;padding:2px 12px;font-size:1.3rem;color:var(--navy)}
 @media(max-width:700px){#burger{display:block}#menu{display:none;flex-direction:column;gap:0;white-space:normal}#menu.open{display:flex}#menu a{padding:10px 0;border-top:1px solid var(--line)}}
 .svc{font-size:.82rem;color:var(--navy);font-weight:600;margin-top:2px}</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Vương quốc Anh: visa, du học, định cư | Trung Banker. Tư vấn đúng, đủ, bảo mật thông tin khách hàng. 0983 306 577.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vương quốc Anh: visa, du học, định cư | Trung Banker">
+<meta property="og:description" content="Vương quốc Anh: visa, du học, định cư | Trung Banker. Tư vấn đúng, đủ, bảo mật thông tin khách hàng. 0983 306 577.">
+<meta property="og:url" content="https://doantrantrung.vn/anh/">
+<meta property="og:image" content="https://doantrantrung.vn/og.png">
 </head>
 <body>
 <div class="top"><div class="w"><div class="id"><div><a class="brand" href="../">TRUNG <span>BANKER</span></a><a class="tel" href="tel:+84983306577">0983 306 577</a></div><div class="slogan" data-t="slogan"></div><div class="svc" data-t="svc"></div></div><div id="langs" aria-label="Language"></div><button id="burger" aria-label="Menu" aria-expanded="false">☰</button><nav id="menu"></nav></div></div>
@@ -116,6 +123,8 @@ function draw(){
    if(c.src&&SRC[c.src]){const p=el("div","src",k==="schools"?t.site:t.source),a=el("a","",SRC[c.src][0]);a.href=SRC[c.src][1];a.target="_blank";a.rel="noopener";p.append(a);card.append(p)}
    box.append(card)})}
 }
+const PYFIX={"主要签证、留学条件和移民途径。": "Zhǔyào qiānzhèng, liúxué tiáojiàn hé yímín tújìng.", "第一阶段2027年1月27日生效，技术工人签证持有人（含已在英者）适用10年，豁免者除外。": "Dìyījiēduàn 2027 nián 1 yuè 27 rì shēngxiào, jìshù gōngrén qiānzhèng chíyǒurén (hán yǐ zài yīngzhě) shìyòng 10 nián, huòmiǎn zhě chúwài.", "2027年1月1日起申请为18个月（原2年）；博士仍为36个月。": "2027 nián 1 yuè 1 rìqǐ shēnqǐng wèi 18 gè yuè (yuán 2 nián); bóshì réngwèi 36 gè yuè.", "旅游、探亲、商务、6个月以内课程。每次最长6个月。费用135英镑；长期2年506、5年903、10年1128英镑。": "Lǚyóu, tànqīn, shāngwù, 6 gè yuè yǐnèi kèchéng. Měicì zuìcháng 6 gè yuè. Fèiyòng 135 yīngbàng; chángqī 2 nián 506, 5 nián 903, 10 nián 1128 yīngbàng.", "需持牌雇主担保。一般年薪门槛41700英镑，部分情况可较低。": "Xūchípái gùzhǔ dānbǎo. Yìbān niánxīn ménkǎn 41700 yīngbàng, bùfèn qíngkuàng kějiào dī.", "需学校的CAS。境外申请费558英镑。学生医疗附加费每年776英镑。": "Xū xuéxiào de CAS. Jìngwài shēnqǐngfèi 558 yīngbàng. Xuéshēng yīliáo fùjiāfèi měinián 776 yīngbàng.", "一年未缴学费加每月生活费（最多9个月）：伦敦1570英镑，其他地区1203英镑。须连续存满28天。": "Yīnián wèijiǎo xuéfèi jiā měiyuè shēnghuófèi (zuìduō 9 gè yuè): lúndūn 1570 yīngbàng, qítā dìqū 1203 yīngbàng. Xū liánxù cúnmǎn 28 tiān.", "新标准为10年。申请时年薪达50271英镑者仍可5年申请。2027、2028年还有变化。": "Xīn biāozhǔn wéi 10 nián. Shēnqǐng shí niánxīn dá 50271 yīngbàng zhě réng kě 5 nián shēnqǐng. 2027, 2028 nián háiyǒu biànhuà.", "Tier 1投资签证已于2022年关闭，目前没有类似美国EB-5的途径。": "Tier 1 tóuzī qiānzhèng yǐyú 2022 nián guānbì, mùqián méiyǒu lèisì měiguó EB-5 de tújìng.", "学费和生活费按学校文件上的金额汇出。请准备录取通知书、缴费通知；亲属汇款需关系证明。": "Xuéfèi hé shēnghuófèi àn xuéxiào wénjiàn shàng de jīné huìchū. Qǐng zhǔnbèi lùqǔ tōngzhīshū, jiǎofèitōngzhī; qīnshǔ huìkuǎn xū guānxì zhèngmíng.", "按取得居留或国籍前在越南形成的财产价值汇出。为取得居留权的投资款不在此规定内。": "Àn qǔdé jūliú huò guójí qián zài yuènán xíngchéng de cáichǎn jiàzhí huìchū. Wèi qǔdé jūliúquán de tóuzī kuǎn bù zài cǐ guīdìng nèi.", "需要。出行前申请，并到签证中心录指纹和照相。": "Xūyào. Chūxíng qián shēnqǐng, bìng dào qiānzhèng zhōngxīn lù zhǐwén hé zhàoxiàng.", "核查于2026年12月25日。仅为摘要，非移民咨询。规定经常变化，申请前请查官网。": "Héchá yú 2026 nián 12 yuè 25 rì. Jǐnwèi zhāiyào, fēi yímín zīxún. Guīdìng jīngcháng biànhuà, shēnqǐng qián qǐngchá guānwǎng."};
+for(const k in S)for(const c of S[k])if(c.zh&&c.py){c.py=c.py.slice();[0,1].forEach(n=>{if(PYFIX[c.zh[n]])c.py[n]=PYFIX[c.zh[n]]})}
 for(const [id] of L){const b=el("button","",{vi:"VI",en:"EN",zh:"中文",fr:"FR"}[id]);b.setAttribute("aria-pressed",!!on[id]);
  b.onclick=()=>{const next={...on,[id]:!on[id]};if(!L.some(l=>next[l[0]]))return;on=next;b.setAttribute("aria-pressed",!!on[id]);try{localStorage.setItem("tb-lang",JSON.stringify(on))}catch(e){}draw()};
  $("langs").append(b)}

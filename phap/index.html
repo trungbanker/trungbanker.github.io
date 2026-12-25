@@ -50,6 +50,13 @@ footer{font-size:.83rem;color:var(--mute);padding:28px 0 40px}
 #burger{display:none;border:1px solid var(--line);background:#fff;border-radius:8px;padding:2px 12px;font-size:1.3rem;color:var(--navy)}
 @media(max-width:700px){#burger{display:block}#menu{display:none;flex-direction:column;gap:0;white-space:normal}#menu.open{display:flex}#menu a{padding:10px 0;border-top:1px solid var(--line)}}
 .svc{font-size:.82rem;color:var(--navy);font-weight:600;margin-top:2px}</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Pháp: visa, du học, định cư | Trung Banker. Tư vấn đúng, đủ, bảo mật thông tin khách hàng. 0983 306 577.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pháp: visa, du học, định cư | Trung Banker">
+<meta property="og:description" content="Pháp: visa, du học, định cư | Trung Banker. Tư vấn đúng, đủ, bảo mật thông tin khách hàng. 0983 306 577.">
+<meta property="og:url" content="https://doantrantrung.vn/phap/">
+<meta property="og:image" content="https://doantrantrung.vn/og.png">
 </head>
 <body>
 <div class="top"><div class="w"><div class="id"><div><a class="brand" href="../">TRUNG <span>BANKER</span></a><a class="tel" href="tel:+84983306577">0983 306 577</a></div><div class="slogan" data-t="slogan"></div><div class="svc" data-t="svc"></div></div><div id="langs" aria-label="Language"></div><button id="burger" aria-label="Menu" aria-expanded="false">☰</button><nav id="menu"></nav></div></div>
@@ -116,6 +123,8 @@ function draw(){
    if(c.src&&SRC[c.src]){const p=el("div","src",k==="schools"?t.site:t.source),a=el("a","",SRC[c.src][0]);a.href=SRC[c.src][1];a.target="_blank";a.rel="noopener";p.append(a);card.append(p)}
    box.append(card)})}
 }
+const PYFIX={"主要签证、留学条件和长期居留。": "Zhǔyào qiānzhèng, liúxué tiáojiàn hé chángqī jūliú.", "2026年8月1日起每月至少877.50欧元（原615欧元）。": "2026 nián 8 yuè 1 rìqǐ měiyuè zhìshǎo 877.50 ōuyuán (yuán 615 ōuyuán).", "法语与公民考试要求": "Fǎyǔ yǔ gōngmín kǎoshì yāoqiú", "2026年起：多年居留卡A2，十年居民卡B1，入籍B2，并须通过公民考试。": "2026 nián qǐ: duōnián jūliú kǎ A2, shínián jūmín kǎ B1, rùjí B2, bìng xū tōngguò gōngmín kǎoshì.", "旅游、探亲、商务：每180天内最多90天。费用90欧元，6至12岁45欧元。": "Lǚyóu, tànqīn, shāngwù: měi 180 tiānnèi zuìduō 90 tiān. Fèiyòng 90 ōuyuán, 6 zhì 12 suì 45 ōuyuán.", "3个月以上学习、工作、家庭团聚。参考费用99欧元，抵法后须办居留手续。": "3 gè yuè yǐshàng xuéxí, gōngzuò, jiātíng tuánjù. Cānkǎo fèiyòng 99 ōuyuán, dǐfǎ hòuxū bàn jūliú shǒuxù.", "人才居留卡（合格雇员）": "Réncái jūliú kǎ (hégé gùyuán)", "合同超过3个月且税前年薪至少39582欧元；最长4年。": "Hétóng chāoguò 3 gè yuè qiě shuìqián niánxīn zhìshǎo 39582 ōuyuán; zuìcháng 4 nián.", "越南学生先经Campus France申请，再办签证。每年可打工最多964小时。": "Yuènán xuéshēng xiānjīng Campus France shēnqǐng, zàibàn qiānzhèng. Měinián kě dǎgōng zuìduō 964 xiǎoshí.", "每月生活费至少877.50欧元。非欧盟学生公立学费：本科每年2895欧元，硕士3941欧元。私校另计。": "Měiyuè shēnghuófèi zhìshǎo 877.50 ōuyuán. Fēi ōuméng xuéshēng gōnglì xuéfèi: běnkē měinián 2895 ōuyuán, shuòshì 3941 ōuyuán. Sīxiào lìngjì.", "毕业后": "Bìyè hòu", "符合条件者可申请一年期、不可续的求职或创业居留卡。": "Fúhétiáojiànzhě kě shēnqǐng yīniánqī, bùkě xù de qiúzhí huò chuàngyè jūliú kǎ.", "居民卡与入籍": "Jūmín kǎ yǔ rùjí", "居民卡需B1和公民考试；入籍需B2和公民考试，另有居住、收入和融入条件。": "Jūmín kǎxū B1 hé gōngmín kǎoshì; rùjí xū B2 hé gōngmín kǎoshì, lìngyǒu jūzhù, shōurù hé róngrù tiáojiàn.", "学费和生活费按学校文件上的金额汇出。请准备录取通知书、缴费通知；亲属汇款需关系证明。": "Xuéfèi hé shēnghuófèi àn xuéxiào wénjiàn shàng de jīné huìchū. Qǐng zhǔnbèi lùqǔ tōngzhīshū, jiǎofèitōngzhī; qīnshǔ huìkuǎn xū guānxì zhèngmíng.", "按取得居留或国籍前在越南形成的财产价值汇出。为取得居留权的投资款不在此规定内。": "Àn qǔdé jūliú huò guójí qián zài yuènán xíngchéng de cáichǎn jiàzhí huìchū. Wèi qǔdé jūliúquán de tóuzī kuǎn bù zài cǐ guīdìng nèi.", "可以去其他国家吗？": "Kěyǐ qù qítā guójiā ma?", "申根签证一般在29个申根国有效，签证另有注明除外。": "Shēngēn qiānzhèng yìbān zài 29 gè shēngēn guó yǒuxiào, qiānzhèng lìngyǒu zhùmíng chúwài.", "核查于2026年12月25日。仅为摘要，非移民咨询。规定经常变化，申请前请查官网。": "Héchá yú 2026 nián 12 yuè 25 rì. Jǐnwèi zhāiyào, fēi yímín zīxún. Guīdìng jīngcháng biànhuà, shēnqǐng qián qǐngchá guānwǎng."};
+for(const k in S)for(const c of S[k])if(c.zh&&c.py){c.py=c.py.slice();[0,1].forEach(n=>{if(PYFIX[c.zh[n]])c.py[n]=PYFIX[c.zh[n]]})}
 for(const [id] of L){const b=el("button","",{vi:"VI",en:"EN",zh:"中文",fr:"FR"}[id]);b.setAttribute("aria-pressed",!!on[id]);
  b.onclick=()=>{const next={...on,[id]:!on[id]};if(!L.some(l=>next[l[0]]))return;on=next;b.setAttribute("aria-pressed",!!on[id]);try{localStorage.setItem("tb-lang",JSON.stringify(on))}catch(e){}draw()};
  $("langs").append(b)}

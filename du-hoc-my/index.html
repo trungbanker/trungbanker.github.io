@@ -50,6 +50,13 @@ footer{font-size:.83rem;color:var(--mute);padding:28px 0 40px}
 #burger{display:none;border:1px solid var(--line);background:#fff;border-radius:8px;padding:2px 12px;font-size:1.3rem;color:var(--navy)}
 @media(max-width:700px){#burger{display:block}#menu{display:none;flex-direction:column;gap:0;white-space:normal}#menu.open{display:flex}#menu a{padding:10px 0;border-top:1px solid var(--line)}}
 .svc{font-size:.82rem;color:var(--navy);font-weight:600;margin-top:2px}</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Du học Mỹ | Trung Banker. Tư vấn đúng, đủ, bảo mật thông tin khách hàng. 0983 306 577.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Du học Mỹ | Trung Banker">
+<meta property="og:description" content="Du học Mỹ | Trung Banker. Tư vấn đúng, đủ, bảo mật thông tin khách hàng. 0983 306 577.">
+<meta property="og:url" content="https://doantrantrung.vn/du-hoc-my/">
+<meta property="og:image" content="https://doantrantrung.vn/og.png">
 </head>
 <body>
 <div class="top"><div class="w"><div class="id"><div><a class="brand" href="../">TRUNG <span>BANKER</span></a><a class="tel" href="tel:+84983306577">0983 306 577</a></div><div class="slogan" data-t="slogan"></div><div class="svc" data-t="svc"></div></div><div id="langs" aria-label="Language"></div><button id="burger" aria-label="Menu" aria-expanded="false">☰</button><nav id="menu"></nav></div></div>
@@ -116,6 +123,8 @@ function draw(){
    if(c.src&&SRC[c.src]){const p=el("div","src",k==="schools"?t.site:t.source),a=el("a","",SRC[c.src][0]);a.href=SRC[c.src][1];a.target="_blank";a.rel="noopener";p.append(a);card.append(p)}
    box.append(card)})}
 }
+const PYFIX={"含学费、食宿和其他开支：约52470美元（公立州外）至67610美元（私立）。本科平均值。": "Hán xuéfèi, shísù hé qítā kāizhī: yuē 52470 měiyuán (gōnglì zhōuwài) zhì 67610 měiyuán (sīlì). Běnkē píngjūnzhí.", "首次申请须到美国驻河内大使馆或胡志明市总领事馆面试。带护照、I-20、收据和资金文件。": "Shǒucì shēnqǐng xū dào měiguó zhù hénèi dàshǐguǎn huò húzhìmíngshì zǒnglǐngshìguǎn miànshì. Dài hùzhào, I-20, shōujù hé zījīn wénjiàn.", "学期中校内工作每周最多20小时。OPT（专业实习）最长12个月，STEM专业可再延24个月。拟议的OPT收费尚未生效。": "Xuéqī zhōng xiàonèi gōngzuò měizhōu zuìduō 20 xiǎoshí. OPT (zhuānyè shíxí) zuìcháng 12 gè yuè, STEM zhuānyè kě zàiyán 24 gè yuè. Nǐyì de OPT shōufèi shàngwèi shēngxiào."};
+for(const k in S)for(const c of S[k])if(c.zh&&c.py){c.py=c.py.slice();[0,1].forEach(n=>{if(PYFIX[c.zh[n]])c.py[n]=PYFIX[c.zh[n]]})}
 for(const [id] of L){const b=el("button","",{vi:"VI",en:"EN",zh:"中文",fr:"FR"}[id]);b.setAttribute("aria-pressed",!!on[id]);
  b.onclick=()=>{const next={...on,[id]:!on[id]};if(!L.some(l=>next[l[0]]))return;on=next;b.setAttribute("aria-pressed",!!on[id]);try{localStorage.setItem("tb-lang",JSON.stringify(on))}catch(e){}draw()};
  $("langs").append(b)}

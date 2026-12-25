@@ -49,6 +49,13 @@ footer{font-size:.83rem;color:var(--mute);padding:28px 0 40px}
 #burger{display:none;border:1px solid var(--line);background:#fff;border-radius:8px;padding:2px 12px;font-size:1.3rem;color:var(--navy)}
 @media(max-width:700px){#burger{display:block}#menu{display:none;flex-direction:column;gap:0;white-space:normal}#menu.open{display:flex}#menu a{padding:10px 0;border-top:1px solid var(--line)}}
 .svc{font-size:.82rem;color:var(--navy);font-weight:600;margin-top:2px}</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Visa Úc | Trung Banker. Tư vấn đúng, đủ, bảo mật thông tin khách hàng. 0983 306 577.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Visa Úc | Trung Banker">
+<meta property="og:description" content="Visa Úc | Trung Banker. Tư vấn đúng, đủ, bảo mật thông tin khách hàng. 0983 306 577.">
+<meta property="og:url" content="https://doantrantrung.vn/visa-uc/">
+<meta property="og:image" content="https://doantrantrung.vn/og.png">
 </head>
 <body>
 <div class="top"><div class="w"><div class="id"><div><a class="brand" href="../">TRUNG <span>BANKER</span></a><a class="tel" href="tel:+84983306577">0983 306 577</a></div><div class="slogan" data-t="slogan"></div><div class="svc" data-t="svc"></div></div><div id="langs" aria-label="Language"></div><button id="burger" aria-label="Menu" aria-expanded="false">☰</button><nav id="menu"></nav></div></div>
@@ -112,6 +119,8 @@ function draw(){
    if(c.src){const p=el("div","src",t.source),a=el("a","",SRC[c.src][0]);a.href=SRC[c.src][1];a.target="_blank";a.rel="noopener";p.append(a);card.append(p)}
    box.append(card)})}
 }
+const PYFIX={"需指定偏远地区雇主担保，通常45岁以下，至少3年经验并通过职业评估。签证5年，3年后可经191申请永居。": "Xū zhǐdìng piānyuǎndìqū gùzhǔ dānbǎo, tōngcháng 45 suì yǐxià, zhìshǎo 3 nián jīngyàn bìng tōngguò zhíyè pínggū. Qiānzhèng 5 nián, 3 nián hòu kějīng 191 shēnqǐng yǒngjū.", "通常需定居子女担保，并通过家庭平衡测试（至少半数子女在澳洲，或在澳子女多于任何其他国家）。排期很长。": "Tōngcháng xū dìngjū zǐnǚ dānbǎo, bìng tōngguò jiātíng pínghéng cèshì (zhìshǎo bànshù zǐnǚ zài àozhōu, huò zài ào zǐnǚ duōyú rènhé qítā guójiā). Páiqī hěncháng.", "101境外递交，802境内递交，适用于公民或永久居民的子女。有年龄和受抚养条件。主申请费4,040澳元。": "101 jìngwài dìjiāo, 802 jìngnèi dìjiāo, shìyòng yú gōngmín huò yǒngjiǔ jūmín de zǐnǚ. Yǒu niánlíng hé shòu fǔyǎng tiáojiàn. Zhǔ shēnqǐngfèi 4, 040 àoyuán.", "本页为摘要信息，查询于2026年12月25日，部分来自移民咨询机构，并非移民建议。请向澳洲内政部或注册移民代理（MARA）核实。": "Běnyè wèi zhāiyào xìnxī, cháxún yú 2026 nián 12 yuè 25 rì, bùfèn láizì yímín zīxúnjīgòu, bìngfēi yímín jiànyì. Qǐng xiàng àozhōu nèizhèngbù huò zhùcè yímín dàilǐ (MARA) héshí.", "年龄：18–24岁25分；25–32岁30分；33–39岁25分；40–44岁15分。英语：Competent 0，Proficient 10，Superior 20。工作经验：最多20。学历：博士20，本科15，大专或技工10。配偶或单身：最多10。州担保：190加5，491加15。其他加分项未全部列出。": "Niánlíng: 18 – 24 suì 25 fēn; 25 – 32 suì 30 fēn; 33 – 39 suì 25 fēn; 40 – 44 suì 15 fēn. Yīngyǔ: Competent 0, Proficient 10, Superior 20. Gōngzuò jīngyàn: zuìduō 20. Xuélì: bóshì 20, běnkē 15, dàzhuān huò jìgōng 10. Pèiǒu huò dānshēn: zuìduō 10. Zhōu dānbǎo: 190 jiā 5, 491 jiā 15. Qítā jiā fēnxiàng wèi quánbù lièchū.", "年龄：18–20岁35分；21–29岁40分；30–33岁32分；34–36岁24分；37–39岁16分；40–41岁8分；42–43岁4分。英语：Proficient 20，Superior 40。工作经验：最多20。博士或优先技能50，本科20。单身或配偶为公民、永居：20。190、491州担保：按州分组5至25分。": "Niánlíng: 18 – 20 suì 35 fēn; 21 – 29 suì 40 fēn; 30 – 33 suì 32 fēn; 34 – 36 suì 24 fēn; 37 – 39 suì 16 fēn; 40 – 41 suì 8 fēn; 42 – 43 suì 4 fēn. Yīngyǔ: Proficient 20, Superior 40. Gōngzuò jīngyàn: zuìduō 20. Bóshì huò yōuxiān jìnéng 50, běnkē 20. Dānshēn huò pèiǒu wèi gōngmín, yǒngjū: 20. 190, 491 zhōu dānbǎo: ànzhōu fēnzǔ 5 zhì 25 fēn.", "按取得居留权或国籍前在越南形成的资产价值；手续费按国外通知。为取得居留的投资款不适用。Trung协助准备汇款材料。": "Àn qǔdé jūliúquán huò guójí qián zài yuènán xíngchéng de zīchǎn jiàzhí; shǒuxùfèi àn guówài tōngzhī. Wèi qǔdé jūliú de tóuzī kuǎn bù shìyòng. Trung xiézhù zhǔnbèi huìkuǎn cáiliào."};
+for(const k in S)for(const c of S[k])if(c.zh&&c.py){c.py=c.py.slice();[0,1].forEach(n=>{if(PYFIX[c.zh[n]])c.py[n]=PYFIX[c.zh[n]]})}
 for(const [id] of L){const b=el("button","",{vi:"VI",en:"EN",zh:"中文",fr:"FR"}[id]);b.setAttribute("aria-pressed",!!on[id]);
  b.onclick=()=>{const next={...on,[id]:!on[id]};if(!L.some(l=>next[l[0]]))return;on=next;b.setAttribute("aria-pressed",!!on[id]);try{localStorage.setItem("tb-lang",JSON.stringify(on))}catch(e){}draw()};
  $("langs").append(b)}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chuyển tiền quốc tế | Trung Banker</title>
+<meta name="description" content="Trung Banker - Tư vấn đúng, đủ và tiết kiệm. Tài chính cá nhân, chuyển tiền quốc tế và quy định cần biết.">
+<meta property="og:title" content="Trung Banker">
+<meta property="og:description" content="Tư vấn đúng, đủ và tiết kiệm.">
+<style>
+:root{--navy:#0a1f3d;--navy2:#123a6b;--gold:#b8914a;--gold2:#d9bd83;--bg:#f7f6f2;--card:#fff;--ink:#17233a;--mute:#626d82;--line:#e6e2d8}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+h1,h2,.brand,.fig{font-family:"Times New Roman",Tinos,serif}
+h1,h2{line-height:1.2;margin:0}a{color:var(--navy2)}
+.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
+.top .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;padding-top:10px;padding-bottom:10px}
+.brand{font-weight:700;letter-spacing:.14em;color:var(--navy);text-decoration:none}.brand span{color:var(--gold)}
+.tel{margin-left:10px;padding-left:10px;border-left:2px solid var(--gold);color:var(--navy);font-weight:600;text-decoration:none;white-space:nowrap}.slogan{font-size:.82rem;color:var(--mute);margin-top:2px}
+#langs{display:flex;gap:4px}
+button{font:inherit;cursor:pointer}
+#langs button{border:1px solid var(--line);background:#fff;color:var(--mute);border-radius:6px;padding:3px 9px;font-size:.85rem}
+#langs button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+#menu{display:flex;gap:18px;width:100%;overflow-x:auto;white-space:nowrap;font-size:.9rem}
+#menu a{text-decoration:none;color:var(--mute)}#menu a:hover{color:var(--navy)}#menu a[href="#au-s"]{color:var(--navy);font-weight:700;border-bottom:2px solid var(--gold)}.go{display:inline-block;margin-top:12px;font-weight:600}@media(min-width:800px){#menu{flex-wrap:wrap;row-gap:4px}}
+header{background:radial-gradient(900px 500px at 85% 0,#1b4a85 0,transparent 60%),var(--navy);color:#fff;padding:64px 0 56px}
+.kicker{color:var(--gold2);font-size:.82rem;letter-spacing:.2em;text-transform:uppercase}
+header h1{font-size:clamp(2rem,6vw,3.3rem);margin:12px 0 18px;max-width:16em}
+#hero .lg{border-color:rgba(255,255,255,.16);max-width:720px}#hero b{display:none}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-block;padding:11px 22px;border-radius:6px;text-decoration:none;font-weight:600;border:1px solid var(--gold)}
+.btn.main{background:var(--gold);color:var(--navy)}.btn.ghost{color:#fff}
+section{padding:56px 0 8px}
+h2{font-size:1.7rem;color:var(--navy)}h2+.bar{width:48px;height:3px;background:var(--gold);margin:12px 0 24px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px;box-shadow:0 6px 20px rgba(10,31,61,.05)}
+#services .card{border-top:3px solid var(--gold)}
+.fig{font-size:2rem;color:var(--gold);line-height:1.2;margin-bottom:6px}
+.lg{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.lg:first-of-type{border-top:0}.lg>div{flex:1;min-width:0}.lg b{display:block;margin-bottom:4px;font-size:1.05rem}
+.py{display:block;color:var(--mute);font-size:.86rem;font-style:italic}header .py{color:#b9cdee}
+.say{flex:none;border:0;background:none;padding:0 2px;opacity:.55}.say:hover,.say:focus-visible{opacity:1}
+.src{font-size:.8rem;color:var(--mute);margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+.contact{background:var(--navy);color:#fff;border-radius:14px;padding:36px 28px;margin-top:64px;text-align:center}
+.contact h2{color:#fff}.phone{font-family:"Times New Roman",Tinos,serif;font-size:2rem;color:var(--gold2);margin-top:12px;letter-spacing:.06em}
+.contact .cta{justify-content:center;margin-top:16px}
+.docs{margin-top:8px;font-size:.92rem;background:var(--bg);border-radius:6px;padding:8px 10px;font-weight:600}.docs span{font-weight:400}
+summary{cursor:pointer;color:var(--navy2);font-weight:600;margin-top:10px}details b{font-size:.92rem;margin-top:8px}ul{margin:4px 0;padding-left:18px;font-size:.93rem}h3{margin:28px 0 14px;color:var(--navy)}
+footer{font-size:.83rem;color:var(--mute);padding:28px 0 40px}
+.caps{width:100%;border-collapse:collapse;margin-top:6px;font-size:.87rem}.caps td{padding:5px 0;border-top:1px solid var(--line)}.caps td+td{text-align:right;font-weight:600;padding-left:8px;white-space:nowrap}.caps th{text-align:right;font-size:.78rem;color:var(--mute);padding-left:8px}.caps th:first-child{text-align:left;padding-left:0}.top{background:#fff}
+
+.btn,.card{border-radius:12px}header .btn.ghost{display:none}
+#burger{display:none;border:1px solid var(--line);background:#fff;border-radius:8px;padding:2px 12px;font-size:1.3rem;color:var(--navy)}
+@media(max-width:700px){#burger{display:block}#menu{display:none;flex-direction:column;gap:0;white-space:normal}#menu.open{display:flex}#menu a{padding:10px 0;border-top:1px solid var(--line)}.top .w{padding-top:8px;padding-bottom:8px}html{scroll-padding-top:100px}}
+header{padding:48px 0 96px}
+.pick{position:relative;background:#fff;border-radius:16px;box-shadow:0 14px 40px rgba(10,31,61,.16);padding:22px;margin-top:-60px}
+.pick h2{font-size:1.35rem}.pick .row{display:grid;gap:12px;margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.pick label{font-weight:600;font-size:.9rem;display:block}
+.pick select{display:block;width:100%;margin-top:4px;padding:11px;font:inherit;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.pick button{display:block;width:100%;margin-top:16px;padding:13px;border:0;border-radius:12px;background:var(--navy);color:#fff;font-weight:700}
+.pick p{font-size:.83rem;color:var(--mute);margin:10px 0 0}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.chips a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;text-decoration:none;color:var(--navy);font-weight:600;font-size:.92rem}
+.steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));counter-reset:s}
+.steps div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;counter-increment:s}
+.steps div::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:700;margin-bottom:10px}
+.steps b{display:block}
+.svc{font-size:.82rem;color:var(--navy);font-weight:600;margin-top:2px}.chips .ddb{background:var(--navy);border:1px solid var(--navy);border-radius:999px;padding:8px 16px;color:#fff;font-weight:600;font-size:.92rem}#menu .ddb{background:none;border:0;padding:0;color:var(--navy);font-weight:700;font-size:inherit;border-bottom:2px solid var(--gold);white-space:nowrap}#dd{max-height:55vh;overflow-y:auto;max-width:calc(100vw - 16px);position:fixed;z-index:20;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(10,31,61,.2);min-width:190px;padding:6px}#dd a{display:block;padding:10px 14px;text-decoration:none;color:var(--navy);font-weight:600;border-radius:8px}#dd a:hover,#dd a:focus{background:#f2efe8}#dd .ddr{padding:6px 8px;border-bottom:1px solid var(--line)}#dd .ddr:last-child{border:0}#dd .ddr b{display:block;padding:0 6px;color:var(--navy)}#dd .ddr div{display:flex;flex-wrap:wrap}#dd .ddr a{padding:8px 6px;font-weight:500;text-decoration:underline}.ctry{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.ctry a{border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;font-weight:600;color:var(--navy)}</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chuyển tiền quốc tế | Trung Banker">
+<meta property="og:description" content="Trung Banker - Tư vấn đúng, đủ và tiết kiệm. Tài chính cá nhân, chuyển tiền quốc tế và quy định cần biết.">
+<meta property="og:url" content="https://doantrantrung.vn/chuyen-tien/">
+<meta property="og:image" content="https://doantrantrung.vn/og.png">
+</head>
+<body data-root="../" data-title="ctTitle">
+<div class="top"><div class="w"><div class="id"><div><a class="brand" href="../">TRUNG <span>BANKER</span></a><a class="tel" href="tel:+84983306577">0983 306 577</a></div><div class="slogan" data-t="slogan"></div><div class="svc" data-t="svc"></div></div><div id="langs" aria-label="Language"></div><button id="burger" aria-label="Menu" aria-expanded="false">☰</button><nav id="menu"></nav></div></div>
+<header><div class="w"><div class="kicker">Sài Gòn · Hà Nội</div><h1 id="title"></h1><div class="cta"><a class="btn main" href="https://zalo.me/0983306577" target="_blank" rel="noopener" data-t="zalo"></a><a class="btn ghost" href="../" data-t="homeBtn"></a></div></div></header>
+<main class="w">
+<nav class="chips" id="chips"></nav>
+<section id="purposes-s"><h2 data-t="purposes"></h2><div class="bar"></div><p data-t="intro"></p><div class="grid" id="purposes"></div><h3 data-t="general"></h3><div class="grid" id="common"></div><h3 data-t="foreign"></h3><div class="grid" id="foreign"></div></section>
+<section id="funds-s"><h2 data-t="ddnt"></h2><div class="bar"></div><div class="grid" id="funds"></div></section>
+<section id="study-s"><h2 data-t="study"></h2><div class="bar"></div><p data-t="studyNote"></p><div class="grid" id="study"></div></section>
+<section id="rules-s"><h2 data-t="rules"></h2><div class="bar"></div><div class="grid" id="rules"></div></section>
+<div class="contact" id="contact"><h2 data-t="contact"></h2><div class="phone">0983 · 306 · 577</div>
+<div class="cta"><a class="btn main" href="https://zalo.me/0983306577" target="_blank" rel="noopener" data-t="zalo"></a><a class="btn ghost" href="tel:+84983306577" data-t="call"></a></div></div>
+<footer><div id="note" class="grid"></div><p data-t="foot"></p></footer>
+</main>
+<script src="../app.js"></script>
+</body>
+</html>
