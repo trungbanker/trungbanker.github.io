@@ -95,7 +95,7 @@ function say(text,lang){const s=window.speechSynthesis;if(!s)return;s.cancel();c
 Object.assign(T.vi,{schools:"Trường người Việt hay chọn"});Object.assign(T.en,{schools:"Universities Vietnamese students choose"});Object.assign(T.zh,{schools:"越南学生常选的大学"});Object.assign(T.fr,{schools:"Universités choisies par les Vietnamiens"});
 T.vi.site="Trang trường: ";T.en.site="University website: ";T.zh.site="学校网站：";T.fr.site="Site de l'université : ";
 T.vi.prep="Chuẩn bị hồ sơ";T.en.prep="Getting ready";T.zh.prep="申请准备";T.fr.prep="Préparer le dossier";
-T.vi.svc="Chuyển tiền du học, định cư · Sản phẩm ngân hàng";T.en.svc="Study and settlement transfers · Banking products";T.zh.svc="留学、移民汇款 · 银行产品";T.fr.svc="Transferts études et installation · Produits bancaires";
+T.vi.svc="Chuyển tiền du học, định cư";T.en.svc="Study and settlement transfers";T.zh.svc="留学、移民汇款";T.fr.svc="Transferts études et installation";
 function draw(){
  const main=L.find(l=>on[l[0]])[0],t=T[main];
  document.documentElement.lang=main;
