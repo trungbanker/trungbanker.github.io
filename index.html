@@ -48,6 +48,7 @@ h2{font-size:1.7rem;color:var(--navy)}h2+.bar{width:48px;height:3px;background:v
 .docs{margin-top:8px;font-size:.92rem;background:var(--bg);border-radius:6px;padding:8px 10px;font-weight:600}.docs span{font-weight:400}
 summary{cursor:pointer;color:var(--navy2);font-weight:600;margin-top:10px}details b{font-size:.92rem;margin-top:8px}ul{margin:4px 0;padding-left:18px;font-size:.93rem}h3{margin:28px 0 14px;color:var(--navy)}
 footer{font-size:.83rem;color:var(--mute);padding:28px 0 40px}
+.caps{width:100%;border-collapse:collapse;margin-top:6px;font-size:.93rem}.caps td{padding:5px 0;border-top:1px solid var(--line)}.caps td+td{text-align:right;font-weight:600}
 </style>
 </head>
 <body>
@@ -118,6 +119,10 @@ try{const s=JSON.parse(localStorage.getItem("tb-lang"));if(s&&L.some(l=>s[l[0]])
 const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x)n.textContent=x;return n};
 const $=id=>document.getElementById(id);
 function say(text,lang){const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=.9;s.speak(u)}
+const CAPS=[[["Mỹ", "United States", "美国 (Měiguó)", "États-Unis"], 90026], [["Úc", "Australia", "澳大利亚 (Àodàlìyà)", "Australie"], 65368], [["Canada", "Canada", "加拿大 (Jiānádà)", "Canada"], 55728], [["Anh", "United Kingdom", "英国 (Yīngguó)", "Royaume-Uni"], 57679], [["New Zealand", "New Zealand", "新西兰 (Xīnxīlán)", "Nouvelle-Zélande"], 49591], [["Singapore", "Singapore", "新加坡 (Xīnjiāpō)", "Singapour"], 98813], [["Nhật Bản", "Japan", "日本 (Rìběn)", "Japon"], 35951], [["Hàn Quốc", "South Korea", "韩国 (Hánguó)", "Corée du Sud"], 36408], [["Trung Quốc", "China", "中国 (Zhōngguó)", "Chine"], 13861], [["Đức", "Germany", "德国 (Déguó)", "Allemagne"], 61283], [["Pháp", "France", "法国 (Fǎguó)", "France"], 48985], [["Hà Lan", "Netherlands", "荷兰 (Hélán)", "Pays-Bas"], 73131], [["Thụy Sĩ", "Switzerland", "瑞士 (Ruìshì)", "Suisse"], 114829]],CAPT={"head": ["Mức tối đa cho một người nhận trong một năm (USD)", "Maximum per recipient per year (USD)", "每位收款人每年最高额（美元）(Měi wèi shōukuǎnrén měi nián zuìgāo é, měiyuán)", "Plafond par bénéficiaire et par an (USD)"], "note": ["Theo GDP bình quân đầu người 2025 của World Bank (bản cập nhật 16/12/2026), làm tròn xuống. Mức thực tế do ngân hàng xét theo nhu cầu; số ngân hàng đang áp dụng có thể khác do thời điểm cập nhật. Không áp dụng cho người thân đang đi học, chữa bệnh, công tác, du lịch hoặc thăm viếng.", "Based on World Bank 2025 GDP per capita (updated 16 Dec 2026), rounded down. The bank sets the actual amount by need, and its figure may differ depending on when it updated. Not for relatives abroad for study, treatment, business, tourism or visits.", "按世界银行2025年人均GDP（2026年12月16日更新），向下取整。实际金额由银行按需要审定；因更新时间不同，银行采用的数字可能不同。不适用于在外留学、就医、出差、旅游或探亲的亲属。(Àn Shìjiè Yínháng 2025 nián rénjūn GDP, xiàng xià qǔzhěng. Shíjì jīn'é yóu yínháng shěndìng.)", "D'après le PIB par habitant 2025 de la Banque mondiale (mise à jour du 16/12/2026), arrondi à l'inférieur. La banque fixe le montant réel selon les besoins et son chiffre peut différer. Ne concerne pas les proches à l'étranger pour études, soins, mission, tourisme ou visite."]};
+function caps(card){const m=(L.find(l=>on[l[0]])||L[0])[0],i={vi:0,en:1,zh:2,fr:3}[m],box=el("div");
+ box.append(el("b","",CAPT.head[i]));const t=el("table","caps");CAPS.forEach(([n,v])=>{const r=t.insertRow();r.insertCell().textContent=n[i];r.insertCell().textContent=v.toLocaleString(i===0?"vi-VN":i===3?"fr-FR":"en-US")});
+ const p=el("div","src",CAPT.note[i]+" "),a=el("a","","World Bank");a.href="https://data.worldbank.org/indicator/NY.GDP.PCAP.CD";a.target="_blank";a.rel="noopener";p.append(a);box.append(t,p);card.append(box)}
 function draw(){
  const main=L.find(l=>on[l[0]])[0],t=T[main];
  document.documentElement.lang=main;
@@ -139,6 +144,7 @@ function draw(){
     row.append(d);
     if(window.speechSynthesis){const b=el("button","say","🔊");b.setAttribute("aria-label",name);b.onclick=()=>say(c[id].flat().join(". "),voice);row.append(b)}
     card.append(row)}
+   if(k==="purposes"&&/^Trợ cấp/.test(c.vi[0]))caps(card);
    if(c.go){const a=el("a","go",t.auGo);a.href=c.go;card.append(a)}
    if(c.src){const p=el("div","src",t.source),a=el("a","",SRC[c.src][0]);a.href=SRC[c.src][1];a.target="_blank";a.rel="noopener";p.append(a);card.append(p)}
    box.append(card)})}
