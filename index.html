@@ -66,12 +66,12 @@ header{padding:48px 0 96px}
 .steps div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;counter-increment:s}
 .steps div::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:700;margin-bottom:10px}
 .steps b{display:block}
-.svc{font-size:.82rem;color:var(--navy);font-weight:600;margin-top:2px}.chips .ddb{background:var(--navy);border:1px solid var(--navy);border-radius:999px;padding:8px 16px;color:#fff;font-weight:600;font-size:.92rem}#menu .ddb{background:none;border:0;padding:0;color:var(--navy);font-weight:700;font-size:inherit;border-bottom:2px solid var(--gold);white-space:nowrap}#dd{max-height:55vh;overflow-y:auto;max-width:calc(100vw - 16px);position:fixed;z-index:20;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(10,31,61,.2);min-width:190px;padding:6px}#dd a{display:block;padding:10px 14px;text-decoration:none;color:var(--navy);font-weight:600;border-radius:8px}#dd a:hover,#dd a:focus{background:#f2efe8}</style>
+.svc{font-size:.82rem;color:var(--navy);font-weight:600;margin-top:2px}.chips .ddb{background:var(--navy);border:1px solid var(--navy);border-radius:999px;padding:8px 16px;color:#fff;font-weight:600;font-size:.92rem}#menu .ddb{background:none;border:0;padding:0;color:var(--navy);font-weight:700;font-size:inherit;border-bottom:2px solid var(--gold);white-space:nowrap}#dd{max-height:55vh;overflow-y:auto;max-width:calc(100vw - 16px);position:fixed;z-index:20;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(10,31,61,.2);min-width:190px;padding:6px}#dd a{display:block;padding:10px 14px;text-decoration:none;color:var(--navy);font-weight:600;border-radius:8px}#dd a:hover,#dd a:focus{background:#f2efe8}#dd .ddr{padding:6px 8px;border-bottom:1px solid var(--line)}#dd .ddr:last-child{border:0}#dd .ddr b{display:block;padding:0 6px;color:var(--navy)}#dd .ddr div{display:flex;flex-wrap:wrap}#dd .ddr a{padding:8px 6px;font-weight:500;text-decoration:underline}.ctry{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.ctry a{border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;font-weight:600;color:var(--navy)}</style>
 </head>
 <body>
 <div class="top"><div class="w"><div class="id"><div><a class="brand" href="#">TRUNG <span>BANKER</span></a><a class="tel" href="tel:+84983306577">0983 306 577</a></div><div class="slogan" data-t="slogan"></div><div class="svc" data-t="svc"></div></div><div id="langs" aria-label="Language"></div><button id="burger" aria-label="Menu" aria-expanded="false">☰</button><nav id="menu"></nav></div></div>
 <header><div class="w"><div class="kicker">Sài Gòn · Hà Nội</div><h1 id="title"></h1><div id="hero"></div>
-<div class="cta"><a class="btn main" href="https://zalo.me/0983306577" target="_blank" rel="noopener" data-t="zalo"></a><a class="btn ghost" href="#services" data-t="see"></a><a class="btn ghost" href="du-hoc-uc/" data-t="au"></a><a class="btn ghost" href="visa-uc/" data-t="visa"></a></div></div></header>
+<div class="cta"><a class="btn main" href="https://zalo.me/0983306577" target="_blank" rel="noopener" data-t="zalo"></a><a class="btn ghost" href="#services" data-t="see"></a><a class="btn ghost" href="#au-s" data-t="dcBtn"></a></div></div></header>
 <main class="w">
 <div class="pick"><h2 id="pTitle"></h2><div class="row"><label><span id="pNeedL"></span><select id="pNeed"></select></label><label><span id="pWhenL"></span><select id="pWhen"></select></label></div><button id="pGo"></button><p id="pNote" role="status"></p></div>
 <nav class="chips" id="chips"></nav>
@@ -155,7 +155,7 @@ function extra(){const m=(L.find(l=>on[l[0]])||L[0])[0],i={vi:0,en:1,zh:2,fr:3}[
  $("pTitle").textContent=X.title[i];$("pNeedL").textContent=X.needL[i];$("pWhenL").textContent=X.whenL[i];$("pGo").textContent=X.go[i];$("pNote").textContent=X.note[i];$("sTitle").textContent=X.steps[i];
  for(const [id,list] of [["pNeed",NEEDS],["pWhen",WHENS]]){const s=$(id),k=Math.max(s.selectedIndex,0);s.textContent="";list.forEach(o=>s.append(el("option","",o[i])));s.selectedIndex=k}
  $("steps").textContent="";STEPS.forEach(s=>{const d=el("div");d.append(el("b","",s[0][i]),el("span","",s[1][i]));$("steps").append(d)});
- $("chips").textContent="";closeDD();$("chips").append(ddBtn("pp",t),ddBtn("nt",t),ddBtn("au",t),ddBtn("us",t),ddBtn("uk",t),ddBtn("fr",t),ddBtn("nz",t),chip(CHIPS[CHIPS.length-1],t))}
+ $("chips").textContent="";closeDD();$("chips").append(ddBtn("dc",t),ddBtn("pp",t),ddBtn("nt",t))}
 $("pGo").onclick=()=>{const i={vi:0,en:1,zh:2,fr:3}[(L.find(l=>on[l[0]])||L[0])[0]];
  const msg="Chào Trung, tôi cần tư vấn: "+NEEDS[$("pNeed").selectedIndex][0]+". Thời gian: "+WHENS[$("pWhen").selectedIndex][0].toLowerCase()+".";
  const fail=()=>$("pNote").textContent=X.fail[i]+msg;
@@ -170,14 +170,17 @@ T.zh.ddau="澳大利亚：签证、留学、移民";T.zh.ddus="美国：签证�
 T.fr.ddau="Australie : visa, études, immigration";T.fr.ddus="USA : visa, études, immigration";T.fr.oV="Visas";T.fr.oS="Études";T.fr.oM="Immigration";
 const DD={uk:[["anh/#facts-s","oV"],["anh/#steps-s","oS"],["anh/#prep-s","oM"]],fr:[["phap/#facts-s","oV"],["phap/#steps-s","oS"],["phap/#prep-s","oM"]],nz:[["new-zealand/#facts-s","oV"],["new-zealand/#steps-s","oS"],["new-zealand/#prep-s","oM"]],au:[["visa-uc/","oV"],["du-hoc-uc/","oS"],["visa-uc/#pr-s","oM"]],us:[["visa-my/","oV"],["du-hoc-my/","oS"],["dinh-cu-my/","oM"]]};
 let ddFrom=null,ddY=0;
-function ddItems(k,t){if(k!=="pp"&&k!=="nt")return DD[k].map(([h,o])=>[h,t[o]]);
+function ddItems(k,t){
+ if(k==="dc")return CTRY.map(c=>({name:t[c[0]],links:DD[c[1]].map(([h,o])=>[h,t[o]])}));
+ if(k==="ct")return [["#purposes-s",t.purposes],["#funds-s",t.ddnt],["#study-s",t.ctStudy],["#rules-s",t.rules],["#faq-s",t.faq]];if(k!=="pp"&&k!=="nt")return DD[k].map(([h,o])=>[h,t[o]]);
  const m=(L.find(l=>on[l[0]])||L[0])[0];if(k==="nt")return [["#funds-s",t.ppAll]].concat(S.funds.map((c,i)=>["#nt-"+i,c[m][0]]));
  return [["#purposes-s",t.ppAll]].concat(S.purposes.map((c,i)=>["#pp-"+i,c[m][0]]))}
 function closeDD(){const p=document.getElementById("dd");if(p)p.remove();if(ddFrom)ddFrom.setAttribute("aria-expanded","false");ddFrom=null}
 function chip([href,k],t){const a=el("a","",t[k]);a.href=href;return a}
 function ddBtn(k,t){const b=el("button","ddb",t["dd"+k]+" ▾");b.type="button";b.setAttribute("aria-expanded","false");
  b.onclick=e=>{e.stopPropagation();const same=ddFrom===b;closeDD();if(same)return;
-  const p=el("div");p.id="dd";ddItems(k,t).forEach(([href,x])=>{const a=el("a","",x);a.href=href;a.addEventListener("click",()=>{$("menu").classList.remove("open");$("burger").setAttribute("aria-expanded","false");pad()});p.append(a)});document.body.append(p);
+  const p=el("div");p.id="dd";const link=(href,x,box)=>{const a=el("a","",x);a.href=href;a.addEventListener("click",()=>{$("menu").classList.remove("open");$("burger").setAttribute("aria-expanded","false");pad()});box.append(a)};
+  ddItems(k,t).forEach(it=>{if(it.links){const r=el("div","ddr");r.append(el("b","",it.name));const g=el("div");it.links.forEach(([h,x])=>link(h,x,g));r.append(g);p.append(r)}else link(it[0],it[1],p)});document.body.append(p);
   const r=b.getBoundingClientRect();p.style.left=Math.max(8,Math.min(r.left,document.documentElement.clientWidth-p.offsetWidth-8))+"px";
   p.style.top=Math.max(8,r.bottom+p.offsetHeight+8>innerHeight?r.top-p.offsetHeight-6:r.bottom+6)+"px";ddFrom=b;ddY=r.top;b.setAttribute("aria-expanded","true")};
  return b}
@@ -192,7 +195,7 @@ function draw(){
  $("title").textContent=t.title;
  document.querySelectorAll("[data-t]").forEach(n=>n.textContent=t[n.dataset.t]);
  $("menu").textContent="";
- for(const [k,id] of [["about","about-s"],["au",""],["us",""],["uk",""],["fr",""],["nz",""],["services","services-s"],["pp",""],["nt",""],["study","study-s"],["rules","rules-s"],["faq","faq-s"],["contact","contact"]]){if(!id){$("menu").append(ddBtn(k,t));continue}const a=el("a","",t[k]);a.href="#"+id;$("menu").append(a)}
+ for(const [k,id] of [["dc",""],["ct",""],["services","services-s"],["about","about-s"],["contact","contact"]]){if(!id){$("menu").append(ddBtn(k,t));continue}const a=el("a","",t[k]);a.href="#"+id;$("menu").append(a)}
  for(const k in S){const box=$(k);box.textContent="";
   S[k].forEach((c,i)=>{const card=el("div",k==="hero"?"":"card");
    if(k==="rules"&&FIG[i])card.append(el("div","fig",FIG[i][main]));
@@ -208,11 +211,15 @@ function draw(){
     if(window.speechSynthesis){const b=el("button","say","🔊");b.setAttribute("aria-label",name);b.onclick=()=>say(c[id].flat().join(". "),voice);row.append(b)}
     card.append(row)}
    if(k==="purposes"&&/^Trợ cấp/.test(c.vi[0]))caps(card);
+   if(c.links){const g=el("div","ctry");c.links.forEach(([h,o])=>{const a=el("a","",t[o]);a.href=h;g.append(a)});card.append(g)}
    if(c.go){const a=el("a","go",t.auGo);a.href=c.go;card.append(a)}
    if(c.src){const p=el("div","src",t.source),a=el("a","",SRC[c.src][0]);a.href=SRC[c.src][1];a.target="_blank";a.rel="noopener";p.append(a);card.append(p)}
    if(k==="purposes")card.id="pp-"+i;if(k==="funds")card.id="nt-"+i;
    box.append(card)})}
 }
+Object.assign(T.vi,{"dddc": "Du học & Định cư", "ddct": "Chuyển tiền", "dcBtn": "Du học & Định cư", "auMenu": "Du học & Định cư", "ctStudy": "Chuyển tiền du học", "cAu": "Úc", "cUs": "Mỹ", "cUk": "Anh", "cFr": "Pháp", "cNz": "New Zealand"});Object.assign(T.en,{"dddc": "Study & Settlement", "ddct": "Money transfers", "dcBtn": "Study & Settlement", "auMenu": "Study & Settlement", "ctStudy": "Study transfers", "cAu": "Australia", "cUs": "USA", "cUk": "UK", "cFr": "France", "cNz": "New Zealand"});Object.assign(T.zh,{"dddc": "留学与移民", "ddct": "汇款", "dcBtn": "留学与移民", "auMenu": "留学与移民", "ctStudy": "留学汇款", "cAu": "澳大利亚", "cUs": "美国", "cUk": "英国", "cFr": "法国", "cNz": "新西兰"});Object.assign(T.fr,{"dddc": "Études et installation", "ddct": "Transferts", "dcBtn": "Études et installation", "auMenu": "Études et installation", "ctStudy": "Transferts pour les études", "cAu": "Australie", "cUs": "États-Unis", "cUk": "Royaume-Uni", "cFr": "France", "cNz": "Nouvelle-Zélande"});
+const CTRY=[["cAu","au"],["cUs","us"],["cUk","uk"],["cFr","fr"],["cNz","nz"]];
+S.au=[{vi:["Úc","Visa, du học và đường định cư."],en:["Australia","Visas, study and settlement routes."],zh:["澳大利亚","签证、留学和移民途径。"],py:["Àodàlìyà","Qiānzhèng, liúxué hé yímín tújìng."],fr:["Australie","Visas, études et installation."],links:DD.au},{vi:["Mỹ","Visa, du học và đường định cư."],en:["United States","Visas, study and settlement routes."],zh:["美国","签证、留学和移民途径。"],py:["Měiguó","Qiānzhèng, liúxué hé yímín tújìng."],fr:["États-Unis","Visas, études et installation."],links:DD.us},{vi:["Anh","Visa, du học và đường định cư."],en:["United Kingdom","Visas, study and settlement routes."],zh:["英国","签证、留学和移民途径。"],py:["Yīngguó","Qiānzhèng, liúxué hé yímín tújìng."],fr:["Royaume-Uni","Visas, études et installation."],links:DD.uk},{vi:["Pháp","Visa, du học và đường định cư."],en:["France","Visas, study and settlement routes."],zh:["法国","签证、留学和移民途径。"],py:["Fǎguó","Qiānzhèng, liúxué hé yímín tújìng."],fr:["France","Visas, études et installation."],links:DD.fr},{vi:["New Zealand","Visa, du học và đường định cư."],en:["New Zealand","Visas, study and settlement routes."],zh:["新西兰","签证、留学和移民途径。"],py:["Xīnxīlán","Qiānzhèng, liúxué hé yímín tújìng."],fr:["Nouvelle-Zélande","Visas, études et installation."],links:DD.nz}];
 for(const [id] of L){const b=el("button","",{vi:"VI",en:"EN",zh:"中文",fr:"FR"}[id]);b.setAttribute("aria-pressed",!!on[id]);
  b.onclick=()=>{const next={...on,[id]:!on[id]};if(!L.some(l=>next[l[0]]))return;on=next;b.setAttribute("aria-pressed",!!on[id]);try{localStorage.setItem("tb-lang",JSON.stringify(on))}catch(e){}draw()};
  $("langs").append(b)}
