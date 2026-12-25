@@ -155,7 +155,7 @@ function extra(){const m=(L.find(l=>on[l[0]])||L[0])[0],i={vi:0,en:1,zh:2,fr:3}[
  $("pTitle").textContent=X.title[i];$("pNeedL").textContent=X.needL[i];$("pWhenL").textContent=X.whenL[i];$("pGo").textContent=X.go[i];$("pNote").textContent=X.note[i];$("sTitle").textContent=X.steps[i];
  for(const [id,list] of [["pNeed",NEEDS],["pWhen",WHENS]]){const s=$(id),k=Math.max(s.selectedIndex,0);s.textContent="";list.forEach(o=>s.append(el("option","",o[i])));s.selectedIndex=k}
  $("steps").textContent="";STEPS.forEach(s=>{const d=el("div");d.append(el("b","",s[0][i]),el("span","",s[1][i]));$("steps").append(d)});
- $("chips").textContent="";closeDD();$("chips").append(ddBtn("pp",t),ddBtn("nt",t),ddBtn("au",t),ddBtn("us",t),chip(CHIPS[CHIPS.length-1],t))}
+ $("chips").textContent="";closeDD();$("chips").append(ddBtn("pp",t),ddBtn("nt",t),ddBtn("au",t),ddBtn("us",t),ddBtn("uk",t),ddBtn("fr",t),ddBtn("nz",t),chip(CHIPS[CHIPS.length-1],t))}
 $("pGo").onclick=()=>{const i={vi:0,en:1,zh:2,fr:3}[(L.find(l=>on[l[0]])||L[0])[0]];
  const msg="Chào Trung, tôi cần tư vấn: "+NEEDS[$("pNeed").selectedIndex][0]+". Thời gian: "+WHENS[$("pWhen").selectedIndex][0].toLowerCase()+".";
  const fail=()=>$("pNote").textContent=X.fail[i]+msg;
@@ -164,11 +164,11 @@ $("pGo").onclick=()=>{const i={vi:0,en:1,zh:2,fr:3}[(L.find(l=>on[l[0]])||L[0])[
 $("burger").onclick=()=>$("burger").setAttribute("aria-expanded",$("menu").classList.toggle("open"));
 $("menu").addEventListener("click",e=>{if(e.target.tagName==="A"){$("menu").classList.remove("open");$("burger").setAttribute("aria-expanded","false")}});
 T.vi.svc="Chuyển tiền du học, định cư · Sản phẩm ngân hàng";T.en.svc="Study and settlement transfers · Banking products";T.zh.svc="留学、移民汇款 · 银行产品";T.fr.svc="Transferts études et installation · Produits bancaires";
-T.vi.ddau="Úc: Visa, Du học, Định cư";T.vi.ddus="Mỹ: Visa, Du học, Định cư";T.vi.oV="Visa";T.vi.oS="Du học";T.vi.oM="Định cư";T.vi.ddpp="Mục đích chuyển tiền";T.vi.ppAll="Xem tất cả";T.vi.ddnt="Nguồn tiền hợp pháp";T.en.ddnt="Lawful source of funds";T.zh.ddnt="合法资金来源";T.fr.ddnt="Origine licite des fonds";T.en.ddpp="Transfer purposes";T.en.ppAll="View all";T.zh.ddpp="汇款用途";T.zh.ppAll="查看全部";T.fr.ddpp="Motifs de transfert";T.fr.ppAll="Tout voir";
+T.vi.ddau="Úc: Visa, Du học, Định cư";T.vi.ddus="Mỹ: Visa, Du học, Định cư";T.vi.oV="Visa";T.vi.oS="Du học";T.vi.oM="Định cư";T.vi.dduk="Anh: Visa, Du học, Định cư";T.vi.ddfr="Pháp: Visa, Du học, Định cư";T.vi.ddnz="New Zealand: Visa, Du học, Định cư";T.en.dduk="UK: visa, study, settlement";T.en.ddfr="France: visa, study, settlement";T.en.ddnz="New Zealand: visa, study, settlement";T.zh.dduk="英国：签证、留学、移民";T.zh.ddfr="法国：签证、留学、移民";T.zh.ddnz="新西兰：签证、留学、移民";T.fr.dduk="Royaume-Uni : visa, études, installation";T.fr.ddfr="France : visa, études, installation";T.fr.ddnz="Nouvelle-Zélande : visa, études, installation";T.vi.ddpp="Mục đích chuyển tiền";T.vi.ppAll="Xem tất cả";T.vi.ddnt="Nguồn tiền hợp pháp";T.en.ddnt="Lawful source of funds";T.zh.ddnt="合法资金来源";T.fr.ddnt="Origine licite des fonds";T.en.ddpp="Transfer purposes";T.en.ppAll="View all";T.zh.ddpp="汇款用途";T.zh.ppAll="查看全部";T.fr.ddpp="Motifs de transfert";T.fr.ppAll="Tout voir";
 T.en.ddau="Australia: visa, study, migration";T.en.ddus="USA: visa, study, immigration";T.en.oV="Visas";T.en.oS="Study";T.en.oM="Migration";
 T.zh.ddau="澳大利亚：签证、留学、移民";T.zh.ddus="美国：签证、留学、移民";T.zh.oV="签证";T.zh.oS="留学";T.zh.oM="移民";
 T.fr.ddau="Australie : visa, études, immigration";T.fr.ddus="USA : visa, études, immigration";T.fr.oV="Visas";T.fr.oS="Études";T.fr.oM="Immigration";
-const DD={au:[["visa-uc/","oV"],["du-hoc-uc/","oS"],["visa-uc/#pr-s","oM"]],us:[["visa-my/","oV"],["du-hoc-my/","oS"],["dinh-cu-my/","oM"]]};
+const DD={uk:[["anh/#facts-s","oV"],["anh/#steps-s","oS"],["anh/#prep-s","oM"]],fr:[["phap/#facts-s","oV"],["phap/#steps-s","oS"],["phap/#prep-s","oM"]],nz:[["new-zealand/#facts-s","oV"],["new-zealand/#steps-s","oS"],["new-zealand/#prep-s","oM"]],au:[["visa-uc/","oV"],["du-hoc-uc/","oS"],["visa-uc/#pr-s","oM"]],us:[["visa-my/","oV"],["du-hoc-my/","oS"],["dinh-cu-my/","oM"]]};
 let ddFrom=null,ddY=0;
 function ddItems(k,t){if(k!=="pp"&&k!=="nt")return DD[k].map(([h,o])=>[h,t[o]]);
  const m=(L.find(l=>on[l[0]])||L[0])[0];if(k==="nt")return [["#funds-s",t.ppAll]].concat(S.funds.map((c,i)=>["#nt-"+i,c[m][0]]));
@@ -192,7 +192,7 @@ function draw(){
  $("title").textContent=t.title;
  document.querySelectorAll("[data-t]").forEach(n=>n.textContent=t[n.dataset.t]);
  $("menu").textContent="";
- for(const [k,id] of [["about","about-s"],["au",""],["us",""],["services","services-s"],["pp",""],["nt",""],["study","study-s"],["rules","rules-s"],["faq","faq-s"],["contact","contact"]]){if(!id){$("menu").append(ddBtn(k,t));continue}const a=el("a","",t[k]);a.href="#"+id;$("menu").append(a)}
+ for(const [k,id] of [["about","about-s"],["au",""],["us",""],["uk",""],["fr",""],["nz",""],["services","services-s"],["pp",""],["nt",""],["study","study-s"],["rules","rules-s"],["faq","faq-s"],["contact","contact"]]){if(!id){$("menu").append(ddBtn(k,t));continue}const a=el("a","",t[k]);a.href="#"+id;$("menu").append(a)}
  for(const k in S){const box=$(k);box.textContent="";
   S[k].forEach((c,i)=>{const card=el("div",k==="hero"?"":"card");
    if(k==="rules"&&FIG[i])card.append(el("div","fig",FIG[i][main]));
