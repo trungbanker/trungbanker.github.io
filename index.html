@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trung Banker</title>
+<meta name="description" content="Trung Banker - Tư vấn đúng, đủ và tiết kiệm. Tài chính cá nhân, chuyển tiền quốc tế và quy định cần biết.">
+<meta property="og:title" content="Trung Banker">
+<meta property="og:description" content="Tư vấn đúng, đủ và tiết kiệm.">
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#14213a;--mute:#5a6780;--blue:#0b4fa8;--deep:#072a5c;--line:#d9e2f0;--gold:#c99a2e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:760px;margin:0 auto;padding:0 16px}
+h1,h2,h3{line-height:1.25;margin:0}
+h2{font-size:1.35rem;color:var(--deep);margin:32px 0 12px}
+header{background:linear-gradient(160deg,var(--deep),var(--blue));color:#fff;padding:36px 0 30px}
+header h1{font-size:2.2rem;letter-spacing:.06em}
+header .rule{width:64px;height:4px;background:var(--gold);margin:12px 0}
+nav{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);z-index:5}
+nav .w{display:flex;gap:8px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}nav button{padding:4px 10px;font-size:.9rem}
+button,.btn{font:inherit;border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:99px;padding:5px 14px;cursor:pointer;text-decoration:none;display:inline-block}
+button[aria-pressed=true],.btn.main{background:var(--blue);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 12px}
+header .card{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);margin-top:16px}
+.lg{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px dashed var(--line)}
+.lg:first-child{border-top:0}
+header .lg{border-color:rgba(255,255,255,.25)}
+.lg>div{flex:1;min-width:0}
+.lg b{display:block;margin-bottom:2px}
+.py{display:block;color:var(--mute);font-size:.88rem;font-style:italic}
+header .py{color:#cfe0ff}
+.say{padding:2px 9px;flex:none}
+.src{font-size:.85rem;color:var(--mute);margin-top:8px}
+.src a{color:var(--blue)}
+.phone{font-size:1.6rem;font-weight:700;letter-spacing:.05em;color:var(--deep)}
+footer{font-size:.85rem;color:var(--mute);padding:24px 0 40px}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>TRUNG BANKER</h1><div class="rule"></div><div>Sài Gòn · Hà Nội — Tư vấn đúng, đủ và tiết kiệm.</div><div id="hero"></div></div></header>
+<nav><div class="w" id="langs" aria-label="Chọn ngôn ngữ"></div></nav>
+<main class="w">
+<section><h2>Về Trung · About</h2><div id="about"></div></section>
+<section><h2>Trung hỗ trợ gì · Services</h2><div id="services"></div></section>
+<section><h2>Quy định cần biết · Regulations</h2><div id="rules"></div></section>
+<section><h2>Câu hỏi thường gặp · FAQ (Frequently Asked Questions)</h2><div id="faq"></div></section>
+<section><h2>Liên hệ · Contact</h2>
+<div class="card"><div class="phone">0983 · 306 · 577</div>
+<p><a class="btn main" href="https://zalo.me/0983306577" target="_blank" rel="noopener">Nhắn Zalo cho Trung</a> <a class="btn" href="tel:+84983306577">Gọi điện</a></p></div></section>
+<footer><div id="note"></div><p>Cập nhật ngày 25/12/2026. Trang cá nhân, không đại diện cho Ngân hàng Nhà nước Việt Nam hay bất kỳ ngân hàng nào.</p></footer>
+</main>
+<script>
+const L=[["vi","Tiếng Việt","vi-VN"],["en","English","en-US"],["zh","中文","zh-CN"],["fr","Français","fr-FR"]];
+/* mỗi thẻ: vi, en, zh, pinyin, fr — mỗi ngôn ngữ là [tiêu đề, nội dung] */
+const C=(vi,en,zh,py,fr,src)=>({vi,en,zh,py,fr,src});
+const S={
+hero:[C(["Đồng hành tài chính cho gia đình bạn","Từ giao dịch hằng ngày đến chuyển tiền quốc tế và kế hoạch tài sản dài hạn."],
+["Your family's financial companion","From daily banking to international transfers and long-term wealth planning."],
+["您家庭的金融伙伴","从日常银行业务，到国际汇款和长期财富计划。"],["Nín jiātíng de jīnróng huǒbàn","Cóng rìcháng yínháng yèwù, dào guójì huìkuǎn hé chángqī cáifù jìhuà."],
+["Le partenaire financier de votre famille","De la banque au quotidien aux virements internationaux et au patrimoine à long terme."])],
+about:[C(["Hơn 10 năm làm ngân hàng","Kinh nghiệm tại ngân hàng trong nước và nước ngoài, chú trọng chuyển tiền quốc tế và FX (Foreign Exchange – ngoại hối). Gắn kết khách hàng ở Sài Gòn và Hà Nội."],
+["Over 10 years in banking","Experience at local and foreign banks, with a focus on international transfers and FX (Foreign Exchange). Connecting clients in Saigon and Hanoi."],
+["十多年银行经验","我在本地银行和外资银行工作过，主要做国际汇款和外汇。我服务 Sài Gòn 和 Hà Nội 的客户。"],["Shí duō nián yínháng jīngyàn","Wǒ zài běndì yínháng hé wàizī yínháng gōngzuò guo, zhǔyào zuò guójì huìkuǎn hé wàihuì. Wǒ fúwù Sài Gòn hé Hà Nội de kèhù."],
+["Plus de 10 ans dans la banque","Une expérience en banques locales et étrangères, surtout en virements internationaux et en change. J'accompagne des clients à Saigon et à Hanoi."]),
+C(["Cách làm việc","Nói rõ điều kiện, chi phí và rủi ro trước khi khách quyết định. Không hứa lợi nhuận. Giữ kín thông tin của khách."],
+["How I work","Clear terms, costs and risks before you decide. No promised returns. Your information stays private."],
+["工作方式","您决定以前，我先说清楚条件、费用和风险。不承诺收益。保护客户信息。"],["Gōngzuò fāngshì","Nín juédìng yǐqián, wǒ xiān shuō qīngchu tiáojiàn, fèiyòng hé fēngxiǎn. Bù chéngnuò shōuyì. Bǎohù kèhù xìnxī."],
+["Ma méthode","J'explique les conditions, les frais et les risques avant votre décision. Aucune promesse de gain. Vos informations restent privées."])],
+services:[C(["Giao dịch và vay","Tài khoản, tiền gửi, vay mua nhà, vay mua xe, vay tiêu dùng."],["Banking and loans","Accounts, deposits, home loans, car loans, consumer loans."],["账户和贷款","账户、存款、房贷、车贷、消费贷款。"],["Zhànghù hé dàikuǎn","Zhànghù, cúnkuǎn, fángdài, chēdài, xiāofèi dàikuǎn."],["Comptes et crédits","Comptes, dépôts, prêts immobiliers, prêts auto, prêts à la consommation."]),
+C(["Tài chính quốc tế","Chuyển tiền du học, chữa bệnh, trợ cấp thân nhân, định cư, thừa kế."],["International finance","Transfers for study, medical care, family support, settlement abroad and inheritance."],["国际金融","留学、看病、亲属生活费、移居国外、遗产汇款。"],["Guójì jīnróng","Liúxué, kànbìng, qīnshǔ shēnghuófèi, yíjū guówài, yíchǎn huìkuǎn."],["Finance internationale","Virements pour les études, les soins, l'aide à la famille, l'installation à l'étranger et l'héritage."]),
+C(["Kế hoạch gia sản (định hướng Private Banking)","Dòng tiền gia đình, bảo vệ tài sản, chuẩn bị chuyển giao thế hệ. Phần đầu tư và định cư được kết nối với đơn vị có giấy phép."],["Family wealth planning (towards Private Banking)","Family cash flow, asset protection and succession. Investment and migration matters are referred to licensed providers."],["家庭财富计划（私人银行方向）","家庭现金流、资产保护、财富传承。投资和移民问题，我介绍有执照的机构。"],["Jiātíng cáifù jìhuà (sīrén yínháng fāngxiàng)","Jiātíng xiànjīnliú, zīchǎn bǎohù, cáifù chuánchéng. Tóuzī hé yímín wèntí, wǒ jièshào yǒu zhízhào de jīgòu."],["Patrimoine familial (vers la banque privée)","Trésorerie familiale, protection des biens et transmission. Pour l'investissement et l'immigration, je vous oriente vers des professionnels agréés."])],
+rules:[C(["Chuyển tiền một chiều: các mục đích","Công dân Việt Nam được mua, chuyển, mang ngoại tệ cho: học tập, chữa bệnh; công tác, du lịch, thăm viếng; trả phí, lệ phí; trợ cấp thân nhân; thừa kế; định cư. Cần chứng từ và thực hiện qua ngân hàng được phép."],
+["One-way transfers: permitted purposes","Vietnamese citizens may buy, send or carry foreign currency for: study and medical care; business, travel and visits; fees; family support; inheritance; settlement abroad. Documents are required, through an authorised bank."],
+["单向汇款：允许的用途","越南公民可以为这些用途购汇、汇款或带外币出境：留学、看病；出差、旅游、探亲；缴费；亲属生活费；遗产；移居。需要证明文件，通过有许可的银行办理。"],["Dānxiàng huìkuǎn: yǔnxǔ de yòngtú","Yuènán gōngmín kěyǐ wèi zhèxiē yòngtú gòuhuì, huìkuǎn huò dài wàibì chūjìng: liúxué, kànbìng; chūchāi, lǚyóu, tànqīn; jiǎofèi; qīnshǔ shēnghuófèi; yíchǎn; yíjū. Xūyào zhèngmíng wénjiàn, tōngguò yǒu xǔkě de yínháng bànlǐ."],
+["Virements sans contrepartie : motifs autorisés","Les citoyens vietnamiens peuvent acheter, envoyer ou emporter des devises pour : études et soins ; missions, voyages et visites ; frais ; aide à la famille ; héritage ; installation à l'étranger. Justificatifs requis, via une banque agréée."],"r1"),
+C(["Trợ cấp thân nhân: mức trần","Mỗi năm cho một người không vượt quá thu nhập bình quân đầu người của nước nơi thân nhân đang ở."],["Family support: annual cap","Per person per year, no more than the per capita income of the country where the relative lives."],["亲属生活费：每年上限","每人每年不超过亲属所在国家的人均收入。"],["Qīnshǔ shēnghuófèi: měi nián shàngxiàn","Měi rén měi nián bù chāoguò qīnshǔ suǒzài guójiā de rénjūn shōurù."],["Aide à la famille : plafond annuel","Par personne et par an, pas plus que le revenu par habitant du pays où vit le proche."],"r1"),
+C(["Mang tiền mặt khi xuất nhập cảnh","Trên 5.000 USD (hoặc ngoại tệ khác tương đương) hoặc trên 15 triệu đồng phải khai báo hải quan."],["Carrying cash across the border","Declare to customs if you carry more than USD 5,000 (or equivalent) or more than VND 15 million."],["出入境带现金","超过 5000 美元（或等值外币）或超过 1500 万越南盾，要向海关申报。"],["Chūrùjìng dài xiànjīn","Chāoguò wǔqiān Měiyuán (huò děngzhí wàibì) huò chāoguò yìqiān wǔbǎi wàn Yuènán dùn, yào xiàng hǎiguān shēnbào."],["Espèces à la frontière","Déclaration en douane au-delà de 5 000 USD (ou équivalent) ou de 15 millions de dongs."],"r2"),
+C(["Bảo hiểm tiền gửi: tối đa 350 triệu đồng","Tính cả gốc và lãi, cho một người tại một tổ chức, từ 13/7/2026. Áp dụng cho tiền gửi bằng đồng Việt Nam của cá nhân."],["Deposit insurance: up to VND 350 million","Principal and interest, per person per institution, from 13 July 2026. Covers individuals' deposits in Vietnamese dong."],["存款保险：最高 3.5 亿越南盾","本金加利息，每人每家机构，从 2026 年 7 月 13 日起。适用于个人的越南盾存款。"],["Cúnkuǎn bǎoxiǎn: zuìgāo sān diǎn wǔ yì Yuènán dùn","Běnjīn jiā lìxī, měi rén měi jiā jīgòu, cóng èr líng èr liù nián qī yuè shísān rì qǐ. Shìyòng yú gèrén de Yuènán dùn cúnkuǎn."],["Garantie des dépôts : jusqu'à 350 millions de dongs","Capital et intérêts, par personne et par établissement, depuis le 13 juillet 2026. Pour les dépôts en dongs des particuliers."],"r3"),
+C(["Khoản vay giá trị nhỏ","Từ 15/8/2026, mức tối đa là 400 triệu đồng tại tổ chức tín dụng; riêng quỹ tín dụng nhân dân là 200 triệu đồng."],["Small-value loans","From 15 August 2026 the ceiling is VND 400 million at credit institutions, and VND 200 million at people's credit funds."],["小额贷款","从 2026 年 8 月 15 日起，一般信贷机构最高 4 亿越南盾；人民信用基金最高 2 亿越南盾。"],["Xiǎo'é dàikuǎn","Cóng èr líng èr liù nián bā yuè shíwǔ rì qǐ, yìbān xìndài jīgòu zuìgāo sì yì Yuènán dùn; rénmín xìnyòng jījīn zuìgāo liǎng yì Yuènán dùn."],["Prêts de faible montant","Depuis le 15 août 2026, le plafond est de 400 millions de dongs, et de 200 millions dans les caisses de crédit populaire."],"r4")],
+faq:[C(["Có hạn mức chung cho tiền học phí không?","Học tập, chữa bệnh: mức ngoại tệ căn cứ vào chi phí trong thông báo của phía nước ngoài. Ngân hàng có thể yêu cầu thêm giấy tờ."],["Is there one limit for tuition?","For study and medical care, the amount is based on the costs in the notice from abroad. Banks may ask for more documents."],["学费有统一限额吗？","留学和看病的金额，按照国外通知上的费用。银行可能要求更多文件。"],["Xuéfèi yǒu tǒngyī xiàn'é ma?","Liúxué hé kànbìng de jīn'é, ànzhào guówài tōngzhī shàng de fèiyòng. Yínháng kěnéng yāoqiú gèng duō wénjiàn."],["Y a-t-il un plafond unique pour les frais de scolarité ?","Pour les études et les soins, le montant suit les frais indiqués par l'organisme étranger. La banque peut demander d'autres documents."],"r1"),
+C(["Phí, tỷ giá và thời gian xử lý thế nào?","Mỗi ngân hàng áp dụng khác nhau. Trung sẽ cùng bạn đối chiếu trên báo giá thực tế tại thời điểm giao dịch."],["What about fees, rates and timing?","They differ from bank to bank. We compare actual quotes at the time of your transaction."],["费用、汇率和时间呢？","每家银行不一样。办理的时候，我们一起比较实际报价。"],["Fèiyòng, huìlǜ hé shíjiān ne?","Měi jiā yínháng bù yíyàng. Bànlǐ de shíhou, wǒmen yìqǐ bǐjiào shíjì bàojià."],["Et les frais, le taux et les délais ?","Ils varient d'une banque à l'autre. Nous comparons les offres réelles au moment de l'opération."])],
+note:[C(["Lưu ý","Thông tin chỉ để tham khảo, không phải tư vấn pháp lý. Vui lòng đối chiếu văn bản gốc trước khi giao dịch."],["Note","General information only, not legal advice. Please check the original texts before any transaction."],["注意","信息仅供参考，不是法律意见。办理以前，请查看原文。"],["Zhùyì","Xìnxī jǐn gōng cānkǎo, bú shì fǎlǜ yìjiàn. Bànlǐ yǐqián, qǐng chákàn yuánwén."],["À noter","Information générale, sans valeur de conseil juridique. Vérifiez les textes officiels avant toute opération."])]
+};
+const SRC={
+r1:["Thông tư 20/2022/TT-NHNN; Nghị định 70/2014/NĐ-CP","https://baochinhphu.vn/huong-dan-moi-nhat-ve-chuyen-tien-mot-chieu-tu-viet-nam-ra-nuoc-ngoai-va-cho-cac-giao-dich-vang-lai-khac-102230109084022885.htm"],
+r2:["Thông tư 15/2011/TT-NHNN","https://www.customs.gov.vn/index.jsp?pageId=16&id=68709&cid=952"],
+r3:["Thông tư 05/2026/TT-NHNN; Luật Bảo hiểm tiền gửi 111/2025/QH15","https://div.gov.vn/tu-ngay-13-7-2026-han-muc-chi-tra-tien-bao-hiem-cua-bao-hiem-tien-gui-viet-nam-la-350-trieu-dong"],
+r4:["Thông tư 39/2016/TT-NHNN, sửa đổi bởi Thông tư 29/2026/TT-NHNN","https://thuvienphapluat.vn/chinh-sach-phap-luat-moi/vn/ho-tro-phap-luat/chinh-sach-moi/116245/da-co-thong-tu-29-2026-tt-nhnn-sua-quy-dinh-cho-vay-cua-ngan-hang-doi-voi-khach-hang"]};
+let on={vi:true};
+try{const s=JSON.parse(localStorage.getItem("tb-lang"));if(s&&L.some(l=>s[l[0]]))on=s}catch(e){}
+const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x)n.textContent=x;return n};
+function say(text,lang){const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=.9;s.speak(u)}
+function draw(){
+ for(const k in S){const box=document.getElementById(k);box.textContent="";
+  for(const c of S[k]){const card=el("div","card");
+   for(const [id,name,voice] of L){if(!on[id])continue;
+    const row=el("div","lg"),d=el("div");row.lang=id;d.append(el("b","",c[id][0]));
+    if(id==="zh")d.append(el("span","py",c.py[0]));
+    d.append(el("div","",c[id][1]));
+    if(id==="zh")d.append(el("span","py",c.py[1]));
+    row.append(d);
+    if(window.speechSynthesis){const b=el("button","say","🔊");b.setAttribute("aria-label","Đọc "+name);b.onclick=()=>say(c[id][0]+". "+c[id][1],voice);row.append(b)}
+    card.append(row)}
+   if(c.src){const p=el("div","src","Nguồn: "),a=el("a","",SRC[c.src][0]);a.href=SRC[c.src][1];a.target="_blank";a.rel="noopener";p.append(a);card.append(p)}
+   box.append(card)}}
+}
+for(const [id,name] of L){const b=el("button","",name);b.setAttribute("aria-pressed",!!on[id]);
+ b.onclick=()=>{const next={...on,[id]:!on[id]};if(!L.some(l=>next[l[0]]))return;on=next;b.setAttribute("aria-pressed",!!on[id]);try{localStorage.setItem("tb-lang",JSON.stringify(on))}catch(e){}draw()};
+ document.getElementById("langs").append(b)}
+draw();
+</script>
+</body>
+</html>
