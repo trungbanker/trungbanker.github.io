@@ -1,6 +1,6 @@
 /* Chế độ bảo trì. Mở lại trang cho mọi người: đổi ON thành false. */
 (function(){
-  var ON=false;
+  var ON=true;
   if(!ON) return;
   var q=(location.search.match(/[?&]xemtruoc=([01])/)||[])[1], see=q==='1';
   try{
