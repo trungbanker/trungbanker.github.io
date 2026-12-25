@@ -46,10 +46,13 @@ h2{font-size:1.7rem;color:var(--navy)}h2+.bar{width:48px;height:3px;background:v
 summary{cursor:pointer;color:var(--navy2);font-weight:600;margin-top:10px}details b{font-size:.92rem;margin-top:8px}ul{margin:4px 0;padding-left:18px;font-size:.93rem}h3{margin:28px 0 14px;color:var(--navy)}
 footer{font-size:.83rem;color:var(--mute);padding:28px 0 40px}
 #schools .lg div,#prep .lg div{white-space:pre-line}
+.btn,.card{border-radius:12px}
+#burger{display:none;border:1px solid var(--line);background:#fff;border-radius:8px;padding:2px 12px;font-size:1.3rem;color:var(--navy)}
+@media(max-width:700px){#burger{display:block}#menu{display:none;flex-direction:column;gap:0;white-space:normal}#menu.open{display:flex}#menu a{padding:10px 0;border-top:1px solid var(--line)}}
 </style>
 </head>
 <body>
-<div class="top"><div class="w"><div class="id"><div><a class="brand" href="../">TRUNG <span>BANKER</span></a><a class="tel" href="tel:+84983306577">0983 306 577</a></div><div class="slogan" data-t="slogan"></div></div><div id="langs" aria-label="Language"></div><nav id="menu"></nav></div></div>
+<div class="top"><div class="w"><div class="id"><div><a class="brand" href="../">TRUNG <span>BANKER</span></a><a class="tel" href="tel:+84983306577">0983 306 577</a></div><div class="slogan" data-t="slogan"></div></div><div id="langs" aria-label="Language"></div><button id="burger" aria-label="Menu" aria-expanded="false">☰</button><nav id="menu"></nav></div></div>
 <header><div class="w"><div class="kicker">Australia</div><h1 id="title"></h1><div id="hero"></div>
 <div class="cta"><a class="btn main" href="https://zalo.me/0983306577" target="_blank" rel="noopener" data-t="zalo"></a><a class="btn ghost" href="../" data-t="home"></a></div></div></header>
 <main class="w">
@@ -113,6 +116,8 @@ for(const [id] of L){const b=el("button","",{vi:"VI",en:"EN",zh:"中文",fr:"FR"
  b.onclick=()=>{const next={...on,[id]:!on[id]};if(!L.some(l=>next[l[0]]))return;on=next;b.setAttribute("aria-pressed",!!on[id]);try{localStorage.setItem("tb-lang",JSON.stringify(on))}catch(e){}draw()};
  $("langs").append(b)}
 draw();
+$("burger").onclick=()=>$("burger").setAttribute("aria-expanded",$("menu").classList.toggle("open"));
+$("menu").addEventListener("click",e=>{if(e.target.tagName==="A"){$("menu").classList.remove("open");$("burger").setAttribute("aria-expanded","false")}});
 </script>
 </body>
 </html>

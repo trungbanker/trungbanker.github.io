@@ -49,13 +49,33 @@ h2{font-size:1.7rem;color:var(--navy)}h2+.bar{width:48px;height:3px;background:v
 summary{cursor:pointer;color:var(--navy2);font-weight:600;margin-top:10px}details b{font-size:.92rem;margin-top:8px}ul{margin:4px 0;padding-left:18px;font-size:.93rem}h3{margin:28px 0 14px;color:var(--navy)}
 footer{font-size:.83rem;color:var(--mute);padding:28px 0 40px}
 .caps{width:100%;border-collapse:collapse;margin-top:6px;font-size:.93rem}.caps td{padding:5px 0;border-top:1px solid var(--line)}.caps td+td{text-align:right;font-weight:600}
+
+.btn,.card{border-radius:12px}header .btn.ghost{display:none}
+#burger{display:none;border:1px solid var(--line);background:#fff;border-radius:8px;padding:2px 12px;font-size:1.3rem;color:var(--navy)}
+@media(max-width:700px){#burger{display:block}#menu{display:none;flex-direction:column;gap:0;white-space:normal}#menu.open{display:flex}#menu a{padding:10px 0;border-top:1px solid var(--line)}.top .w{padding-top:8px;padding-bottom:8px}html{scroll-padding-top:100px}}
+header{padding:48px 0 96px}
+.pick{position:relative;background:#fff;border-radius:16px;box-shadow:0 14px 40px rgba(10,31,61,.16);padding:22px;margin-top:-60px}
+.pick h2{font-size:1.35rem}.pick .row{display:grid;gap:12px;margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.pick label{font-weight:600;font-size:.9rem;display:block}
+.pick select{display:block;width:100%;margin-top:4px;padding:11px;font:inherit;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.pick button{display:block;width:100%;margin-top:16px;padding:13px;border:0;border-radius:12px;background:var(--navy);color:#fff;font-weight:700}
+.pick p{font-size:.83rem;color:var(--mute);margin:10px 0 0}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.chips a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;text-decoration:none;color:var(--navy);font-weight:600;font-size:.92rem}
+.steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));counter-reset:s}
+.steps div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;counter-increment:s}
+.steps div::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:700;margin-bottom:10px}
+.steps b{display:block}
 </style>
 </head>
 <body>
-<div class="top"><div class="w"><div class="id"><div><a class="brand" href="#">TRUNG <span>BANKER</span></a><a class="tel" href="tel:+84983306577">0983 306 577</a></div><div class="slogan" data-t="slogan"></div></div><div id="langs" aria-label="Language"></div><nav id="menu"></nav></div></div>
+<div class="top"><div class="w"><div class="id"><div><a class="brand" href="#">TRUNG <span>BANKER</span></a><a class="tel" href="tel:+84983306577">0983 306 577</a></div><div class="slogan" data-t="slogan"></div></div><div id="langs" aria-label="Language"></div><button id="burger" aria-label="Menu" aria-expanded="false">☰</button><nav id="menu"></nav></div></div>
 <header><div class="w"><div class="kicker">Sài Gòn · Hà Nội</div><h1 id="title"></h1><div id="hero"></div>
 <div class="cta"><a class="btn main" href="https://zalo.me/0983306577" target="_blank" rel="noopener" data-t="zalo"></a><a class="btn ghost" href="#services" data-t="see"></a><a class="btn ghost" href="du-hoc-uc/" data-t="au"></a><a class="btn ghost" href="visa-uc/" data-t="visa"></a></div></div></header>
 <main class="w">
+<div class="pick"><h2 id="pTitle"></h2><div class="row"><label><span id="pNeedL"></span><select id="pNeed"></select></label><label><span id="pWhenL"></span><select id="pWhen"></select></label></div><button id="pGo"></button><p id="pNote" role="status"></p></div>
+<nav class="chips" id="chips"></nav>
+<section id="steps-s"><h2 id="sTitle"></h2><div class="bar"></div><div class="steps" id="steps"></div></section>
 <section id="about-s"><h2 data-t="about"></h2><div class="bar"></div><div class="grid" id="about"></div></section>
 <section id="au-s"><h2 data-t="auMenu"></h2><div class="bar"></div><div class="grid" id="au"></div></section>
 <section id="services-s"><h2 data-t="services"></h2><div class="bar"></div><div class="grid" id="services"></div></section>
@@ -123,7 +143,22 @@ const CAPS=[[["Mỹ", "United States", "美国 (Měiguó)", "États-Unis"], 9002
 function caps(card){const m=(L.find(l=>on[l[0]])||L[0])[0],i={vi:0,en:1,zh:2,fr:3}[m],box=el("div");
  box.append(el("b","",CAPT.head[i]));const t=el("table","caps");CAPS.forEach(([n,v])=>{const r=t.insertRow();r.insertCell().textContent=n[i];r.insertCell().textContent=v.toLocaleString(i===0?"vi-VN":i===3?"fr-FR":"en-US")});
  const p=el("div","src",CAPT.note[i]+" "),a=el("a","","World Bank");a.href="https://data.worldbank.org/indicator/NY.GDP.PCAP.CD";a.target="_blank";a.rel="noopener";p.append(a);box.append(t,p);card.append(box)}
+
+const X={"title": ["Bạn đang cần gì?", "What do you need?", "您需要什么？（Nín xūyào shénme?）", "De quoi avez-vous besoin ?"], "needL": ["Nhu cầu", "Purpose", "需求（xūqiú）", "Besoin"], "whenL": ["Khi nào cần", "When", "什么时候（shénme shíhou）", "Échéance"], "go": ["Sao chép tin nhắn và mở Zalo", "Copy message and open Zalo", "复制信息并打开 Zalo（fùzhì xìnxī bìng dǎkāi Zalo）", "Copier le message et ouvrir Zalo"], "note": ["Trang web không lưu thông tin bạn chọn.", "This site does not store your choices.", "本网站不保存您的选择。（Běn wǎngzhàn bù bǎocún nín de xuǎnzé.）", "Ce site n'enregistre pas vos choix."], "done": ["Đã sao chép. Dán vào khung chat Zalo nhé.", "Copied. Paste it into the Zalo chat.", "已复制，请粘贴到 Zalo 聊天框。（Yǐ fùzhì, qǐng zhāntiē dào Zalo liáotiān kuàng.）", "Copié. Collez-le dans Zalo."], "fail": ["Hãy tự nhập tin này vào Zalo: ", "Please type this into Zalo: ", "请在 Zalo 里输入：（Qǐng zài Zalo lǐ shūrù:）", "Saisissez ceci dans Zalo : "], "steps": ["4 bước làm việc", "How it works in 4 steps", "四个步骤（sì gè bùzhòu）", "Les 4 étapes"]},NEEDS=[["Chuyển tiền đóng học phí", "Paying tuition", "汇学费（huì xuéfèi）", "Frais de scolarité"], ["Trợ cấp thân nhân", "Supporting family abroad", "赡养亲属（shànyǎng qīnshǔ）", "Soutien à un proche"], ["Định cư nước ngoài", "Settling abroad", "移民定居（yímín dìngjū）", "Installation à l'étranger"], ["Du học Úc", "Studying in Australia", "澳洲留学（Àozhōu liúxué）", "Études en Australie"], ["Mục đích khác", "Something else", "其他（qítā）", "Autre"]],WHENS=[["Trong tuần này", "This week", "本周（běn zhōu）", "Cette semaine"], ["Trong tháng này", "This month", "本月（běn yuè）", "Ce mois-ci"], ["Đang tìm hiểu", "Just exploring", "先了解一下（xiān liǎojiě yíxià）", "Je me renseigne"]],STEPS=[[["Nhắn nhu cầu", "Tell me your need", "说明需求（shuōmíng xūqiú）", "Décrivez le besoin"], ["Cho Trung biết mục đích, nước đến và thời hạn.", "Share the purpose, country and deadline.", "告诉我目的、国家和期限。（Gàosu wǒ mùdì, guójiā hé qīxiàn.）", "Indiquez le motif, le pays et l'échéance."]], [["Nhận danh sách giấy tờ", "Get the document list", "获取文件清单（huòqǔ wénjiàn qīngdān）", "Recevez la liste des pièces"], ["Danh sách theo đúng mục đích của bạn.", "A list matched to your purpose.", "按您的目的列出清单。（Àn nín de mùdì lièchū qīngdān.）", "Une liste adaptée à votre motif."]], [["Rà soát hồ sơ", "Review the file", "审核材料（shěnhé cáiliào）", "Vérification du dossier"], ["Kiểm tra trước để hạn chế phải bổ sung.", "Check early to avoid missing papers.", "提前检查，减少补件。（Tíqián jiǎnchá, jiǎnshǎo bǔjiàn.）", "Vérifier tôt pour éviter les oublis."]], [["Thực hiện tại ngân hàng", "Complete at the bank", "到银行办理（dào yínháng bànlǐ）", "Exécution à la banque"], ["Ngân hàng kiểm tra, bán ngoại tệ và chuyển tiền.", "The bank checks, sells the currency and sends.", "银行审核、售汇并汇款。（Yínháng shěnhé, shòuhuì bìng huìkuǎn.）", "La banque contrôle, vend les devises et vire."]]],CHIPS=[["#purposes-s", "purposes"], ["du-hoc-uc/", "au"], ["visa-uc/", "visa"], ["#rules-s", "rules"]];
+function extra(){const m=(L.find(l=>on[l[0]])||L[0])[0],i={vi:0,en:1,zh:2,fr:3}[m],t=T[m];
+ $("pTitle").textContent=X.title[i];$("pNeedL").textContent=X.needL[i];$("pWhenL").textContent=X.whenL[i];$("pGo").textContent=X.go[i];$("pNote").textContent=X.note[i];$("sTitle").textContent=X.steps[i];
+ for(const [id,list] of [["pNeed",NEEDS],["pWhen",WHENS]]){const s=$(id),k=Math.max(s.selectedIndex,0);s.textContent="";list.forEach(o=>s.append(el("option","",o[i])));s.selectedIndex=k}
+ $("steps").textContent="";STEPS.forEach(s=>{const d=el("div");d.append(el("b","",s[0][i]),el("span","",s[1][i]));$("steps").append(d)});
+ $("chips").textContent="";CHIPS.forEach(([href,k])=>{const a=el("a","",t[k]);a.href=href;$("chips").append(a)})}
+$("pGo").onclick=()=>{const i={vi:0,en:1,zh:2,fr:3}[(L.find(l=>on[l[0]])||L[0])[0]];
+ const msg="Chào Trung, tôi cần tư vấn: "+NEEDS[$("pNeed").selectedIndex][0]+". Thời gian: "+WHENS[$("pWhen").selectedIndex][0].toLowerCase()+".";
+ const fail=()=>$("pNote").textContent=X.fail[i]+msg;
+ try{navigator.clipboard.writeText(msg).then(()=>$("pNote").textContent=X.done[i],fail)}catch(e){fail()}
+ window.open("https://zalo.me/0983306577","_blank","noopener")};
+$("burger").onclick=()=>$("burger").setAttribute("aria-expanded",$("menu").classList.toggle("open"));
+$("menu").addEventListener("click",e=>{if(e.target.tagName==="A"){$("menu").classList.remove("open");$("burger").setAttribute("aria-expanded","false")}});
 function draw(){
+ extra();
  const main=L.find(l=>on[l[0]])[0],t=T[main];
  document.documentElement.lang=main;
  $("title").textContent=t.title;
