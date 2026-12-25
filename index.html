@@ -66,7 +66,7 @@ header{padding:48px 0 96px}
 .steps div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;counter-increment:s}
 .steps div::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:700;margin-bottom:10px}
 .steps b{display:block}
-.svc{font-size:.82rem;color:var(--navy);font-weight:600;margin-top:2px}</style>
+.svc{font-size:.82rem;color:var(--navy);font-weight:600;margin-top:2px}.chips .ddb{background:var(--navy);border:1px solid var(--navy);border-radius:999px;padding:8px 16px;color:#fff;font-weight:600;font-size:.92rem}#menu .ddb{background:none;border:0;padding:0;color:var(--navy);font-weight:700;font-size:inherit;border-bottom:2px solid var(--gold);white-space:nowrap}#dd{position:fixed;z-index:20;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(10,31,61,.2);min-width:190px;padding:6px}#dd a{display:block;padding:10px 14px;text-decoration:none;color:var(--navy);font-weight:600;border-radius:8px}#dd a:hover,#dd a:focus{background:#f2efe8}</style>
 </head>
 <body>
 <div class="top"><div class="w"><div class="id"><div><a class="brand" href="#">TRUNG <span>BANKER</span></a><a class="tel" href="tel:+84983306577">0983 306 577</a></div><div class="slogan" data-t="slogan"></div><div class="svc" data-t="svc"></div></div><div id="langs" aria-label="Language"></div><button id="burger" aria-label="Menu" aria-expanded="false">☰</button><nav id="menu"></nav></div></div>
@@ -153,7 +153,7 @@ function extra(){const m=(L.find(l=>on[l[0]])||L[0])[0],i={vi:0,en:1,zh:2,fr:3}[
  $("pTitle").textContent=X.title[i];$("pNeedL").textContent=X.needL[i];$("pWhenL").textContent=X.whenL[i];$("pGo").textContent=X.go[i];$("pNote").textContent=X.note[i];$("sTitle").textContent=X.steps[i];
  for(const [id,list] of [["pNeed",NEEDS],["pWhen",WHENS]]){const s=$(id),k=Math.max(s.selectedIndex,0);s.textContent="";list.forEach(o=>s.append(el("option","",o[i])));s.selectedIndex=k}
  $("steps").textContent="";STEPS.forEach(s=>{const d=el("div");d.append(el("b","",s[0][i]),el("span","",s[1][i]));$("steps").append(d)});
- $("chips").textContent="";CHIPS.forEach(([href,k])=>{const a=el("a","",t[k]);a.href=href;$("chips").append(a)})}
+ $("chips").textContent="";closeDD();$("chips").append(chip(CHIPS[0],t),ddBtn("au",t),ddBtn("us",t),chip(CHIPS[CHIPS.length-1],t))}
 $("pGo").onclick=()=>{const i={vi:0,en:1,zh:2,fr:3}[(L.find(l=>on[l[0]])||L[0])[0]];
  const msg="Chào Trung, tôi cần tư vấn: "+NEEDS[$("pNeed").selectedIndex][0]+". Thời gian: "+WHENS[$("pWhen").selectedIndex][0].toLowerCase()+".";
  const fail=()=>$("pNote").textContent=X.fail[i]+msg;
@@ -162,6 +162,22 @@ $("pGo").onclick=()=>{const i={vi:0,en:1,zh:2,fr:3}[(L.find(l=>on[l[0]])||L[0])[
 $("burger").onclick=()=>$("burger").setAttribute("aria-expanded",$("menu").classList.toggle("open"));
 $("menu").addEventListener("click",e=>{if(e.target.tagName==="A"){$("menu").classList.remove("open");$("burger").setAttribute("aria-expanded","false")}});
 T.vi.svc="Chuyển tiền du học, định cư · Sản phẩm ngân hàng";T.en.svc="Study and settlement transfers · Banking products";T.zh.svc="留学、移民汇款 · 银行产品";T.fr.svc="Transferts études et installation · Produits bancaires";
+T.vi.ddau="Úc: Visa, Du học, Định cư";T.vi.ddus="Mỹ: Visa, Du học, Định cư";T.vi.oV="Visa";T.vi.oS="Du học";T.vi.oM="Định cư";
+T.en.ddau="Australia: visa, study, migration";T.en.ddus="USA: visa, study, immigration";T.en.oV="Visas";T.en.oS="Study";T.en.oM="Migration";
+T.zh.ddau="澳大利亚：签证、留学、移民";T.zh.ddus="美国：签证、留学、移民";T.zh.oV="签证";T.zh.oS="留学";T.zh.oM="移民";
+T.fr.ddau="Australie : visa, études, immigration";T.fr.ddus="USA : visa, études, immigration";T.fr.oV="Visas";T.fr.oS="Études";T.fr.oM="Immigration";
+const DD={au:[["visa-uc/","oV"],["du-hoc-uc/","oS"],["visa-uc/#pr-s","oM"]],us:[["visa-my/","oV"],["du-hoc-my/","oS"],["dinh-cu-my/","oM"]]};
+let ddFrom=null,ddY=0;
+function closeDD(){const p=document.getElementById("dd");if(p)p.remove();if(ddFrom)ddFrom.setAttribute("aria-expanded","false");ddFrom=null}
+function chip([href,k],t){const a=el("a","",t[k]);a.href=href;return a}
+function ddBtn(k,t){const b=el("button","ddb",t["dd"+k]+" ▾");b.type="button";b.setAttribute("aria-expanded","false");
+ b.onclick=e=>{e.stopPropagation();const same=ddFrom===b;closeDD();if(same)return;
+  const p=el("div");p.id="dd";DD[k].forEach(([href,o])=>{const a=el("a","",t[o]);a.href=href;p.append(a)});document.body.append(p);
+  const r=b.getBoundingClientRect();p.style.left=Math.max(8,Math.min(r.left,document.documentElement.clientWidth-p.offsetWidth-8))+"px";
+  p.style.top=(r.bottom+p.offsetHeight+8>innerHeight?r.top-p.offsetHeight-6:r.bottom+6)+"px";ddFrom=b;ddY=r.top;b.setAttribute("aria-expanded","true")};
+ return b}
+document.addEventListener("click",closeDD);addEventListener("scroll",()=>{if(ddFrom&&Math.abs(ddFrom.getBoundingClientRect().top-ddY)>40)closeDD()},{passive:true});addEventListener("resize",closeDD);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDD()});
 function draw(){
  extra();
  const main=L.find(l=>on[l[0]])[0],t=T[main];
@@ -169,7 +185,7 @@ function draw(){
  $("title").textContent=t.title;
  document.querySelectorAll("[data-t]").forEach(n=>n.textContent=t[n.dataset.t]);
  $("menu").textContent="";
- for(const [k,id] of [["about","about-s"],["auMenu","au-s"],["services","services-s"],["purposes","purposes-s"],["study","study-s"],["rules","rules-s"],["faq","faq-s"],["contact","contact"]]){const a=el("a","",t[k]);a.href="#"+id;$("menu").append(a)}
+ for(const [k,id] of [["about","about-s"],["au",""],["us",""],["services","services-s"],["purposes","purposes-s"],["study","study-s"],["rules","rules-s"],["faq","faq-s"],["contact","contact"]]){if(!id){$("menu").append(ddBtn(k,t));continue}const a=el("a","",t[k]);a.href="#"+id;$("menu").append(a)}
  for(const k in S){const box=$(k);box.textContent="";
   S[k].forEach((c,i)=>{const card=el("div",k==="hero"?"":"card");
    if(k==="rules"&&FIG[i])card.append(el("div","fig",FIG[i][main]));
@@ -193,6 +209,7 @@ for(const [id] of L){const b=el("button","",{vi:"VI",en:"EN",zh:"中文",fr:"FR"
  b.onclick=()=>{const next={...on,[id]:!on[id]};if(!L.some(l=>next[l[0]]))return;on=next;b.setAttribute("aria-pressed",!!on[id]);try{localStorage.setItem("tb-lang",JSON.stringify(on))}catch(e){}draw()};
  $("langs").append(b)}
 draw();
+function pad(){const h=document.querySelector(".top");if(getComputedStyle(h).position==="sticky")document.documentElement.style.scrollPaddingTop=h.offsetHeight+8+"px"}pad();addEventListener("load",pad);addEventListener("resize",pad);
 </script>
 </body>
 </html>

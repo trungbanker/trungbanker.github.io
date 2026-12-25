@@ -120,6 +120,7 @@ for(const [id] of L){const b=el("button","",{vi:"VI",en:"EN",zh:"中文",fr:"FR"
 draw();
 $("burger").onclick=()=>$("burger").setAttribute("aria-expanded",$("menu").classList.toggle("open"));
 $("menu").addEventListener("click",e=>{if(e.target.tagName==="A"){$("menu").classList.remove("open");$("burger").setAttribute("aria-expanded","false")}});
+function pad(){const h=document.querySelector(".top");if(getComputedStyle(h).position==="sticky")document.documentElement.style.scrollPaddingTop=h.offsetHeight+8+"px"}pad();addEventListener("load",pad);addEventListener("resize",pad);
 </script>
 </body>
 </html>
