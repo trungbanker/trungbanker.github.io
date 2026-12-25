@@ -8,47 +8,57 @@
 <meta property="og:title" content="Trung Banker">
 <meta property="og:description" content="Tư vấn đúng, đủ và tiết kiệm.">
 <style>
-:root{--bg:#f4f7fb;--card:#fff;--ink:#14213a;--mute:#5a6780;--blue:#0b4fa8;--deep:#072a5c;--line:#d9e2f0;--gold:#c99a2e}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.w{max-width:760px;margin:0 auto;padding:0 16px}
-h1,h2,h3{line-height:1.25;margin:0}
-h2{font-size:1.35rem;color:var(--deep);margin:32px 0 12px}
-header{background:linear-gradient(160deg,var(--deep),var(--blue));color:#fff;padding:36px 0 30px}
-header h1{font-size:2.2rem;letter-spacing:.06em}
-header .rule{width:64px;height:4px;background:var(--gold);margin:12px 0}
-nav{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);z-index:5}
-nav .w{display:flex;gap:8px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}nav button{padding:4px 10px;font-size:.9rem}
-button,.btn{font:inherit;border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:99px;padding:5px 14px;cursor:pointer;text-decoration:none;display:inline-block}
-button[aria-pressed=true],.btn.main{background:var(--blue);color:#fff}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 12px}
-header .card{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);margin-top:16px}
-.lg{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px dashed var(--line)}
-.lg:first-child{border-top:0}
-header .lg{border-color:rgba(255,255,255,.25)}
-.lg>div{flex:1;min-width:0}
-.lg b{display:block;margin-bottom:2px}
-.py{display:block;color:var(--mute);font-size:.88rem;font-style:italic}
-header .py{color:#cfe0ff}
-.say{padding:2px 9px;flex:none}
-.src{font-size:.85rem;color:var(--mute);margin-top:8px}
-.src a{color:var(--blue)}
-.phone{font-size:1.6rem;font-weight:700;letter-spacing:.05em;color:var(--deep)}
-footer{font-size:.85rem;color:var(--mute);padding:24px 0 40px}
+:root{--navy:#0a1f3d;--navy2:#123a6b;--gold:#b8914a;--gold2:#d9bd83;--bg:#f7f6f2;--card:#fff;--ink:#17233a;--mute:#626d82;--line:#e6e2d8}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+h1,h2,.brand,.fig{font-family:Georgia,"Times New Roman",serif}
+h1,h2{line-height:1.2;margin:0}a{color:var(--navy2)}
+.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
+.top .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;padding-top:10px;padding-bottom:10px}
+.brand{font-weight:700;letter-spacing:.14em;color:var(--navy);text-decoration:none}.brand span{color:var(--gold)}
+#langs{display:flex;gap:4px}
+button{font:inherit;cursor:pointer}
+#langs button{border:1px solid var(--line);background:#fff;color:var(--mute);border-radius:6px;padding:3px 9px;font-size:.85rem}
+#langs button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+#menu{display:flex;gap:18px;width:100%;overflow-x:auto;white-space:nowrap;font-size:.9rem}
+#menu a{text-decoration:none;color:var(--mute)}#menu a:hover{color:var(--navy)}
+header{background:radial-gradient(900px 500px at 85% 0,#1b4a85 0,transparent 60%),var(--navy);color:#fff;padding:64px 0 56px}
+.kicker{color:var(--gold2);font-size:.82rem;letter-spacing:.2em;text-transform:uppercase}
+header h1{font-size:clamp(2rem,6vw,3.3rem);margin:12px 0 18px;max-width:16em}
+#hero .lg{border-color:rgba(255,255,255,.16);max-width:720px}#hero b{display:none}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-block;padding:11px 22px;border-radius:6px;text-decoration:none;font-weight:600;border:1px solid var(--gold)}
+.btn.main{background:var(--gold);color:var(--navy)}.btn.ghost{color:#fff}
+section{padding:56px 0 8px}
+h2{font-size:1.7rem;color:var(--navy)}h2+.bar{width:48px;height:3px;background:var(--gold);margin:12px 0 24px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px;box-shadow:0 6px 20px rgba(10,31,61,.05)}
+#services .card{border-top:3px solid var(--gold)}
+.fig{font-size:2rem;color:var(--gold);line-height:1.2;margin-bottom:6px}
+.lg{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.lg:first-of-type{border-top:0}.lg>div{flex:1;min-width:0}.lg b{display:block;margin-bottom:4px;font-size:1.05rem}
+.py{display:block;color:var(--mute);font-size:.86rem;font-style:italic}header .py{color:#b9cdee}
+.say{flex:none;border:0;background:none;padding:0 2px;opacity:.55}.say:hover,.say:focus-visible{opacity:1}
+.src{font-size:.8rem;color:var(--mute);margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+.contact{background:var(--navy);color:#fff;border-radius:14px;padding:36px 28px;margin-top:64px;text-align:center}
+.contact h2{color:#fff}.phone{font-family:Georgia,serif;font-size:2rem;color:var(--gold2);margin-top:12px;letter-spacing:.06em}
+.contact .cta{justify-content:center;margin-top:16px}
+footer{font-size:.83rem;color:var(--mute);padding:28px 0 40px}
 </style>
 </head>
 <body>
-<header><div class="w"><h1>TRUNG BANKER</h1><div class="rule"></div><div>Sài Gòn · Hà Nội — Tư vấn đúng, đủ và tiết kiệm.</div><div id="hero"></div></div></header>
-<nav><div class="w" id="langs" aria-label="Chọn ngôn ngữ"></div></nav>
+<div class="top"><div class="w"><a class="brand" href="#">TRUNG <span>BANKER</span></a><div id="langs" aria-label="Language"></div><nav id="menu"></nav></div></div>
+<header><div class="w"><div class="kicker">Sài Gòn · Hà Nội</div><h1 id="title"></h1><div id="hero"></div>
+<div class="cta"><a class="btn main" href="https://zalo.me/0983306577" target="_blank" rel="noopener" data-t="zalo"></a><a class="btn ghost" href="#services" data-t="see"></a></div></div></header>
 <main class="w">
-<section><h2>Về Trung · About</h2><div id="about"></div></section>
-<section><h2>Trung hỗ trợ gì · Services</h2><div id="services"></div></section>
-<section><h2>Quy định cần biết · Regulations</h2><div id="rules"></div></section>
-<section><h2>Câu hỏi thường gặp · FAQ (Frequently Asked Questions)</h2><div id="faq"></div></section>
-<section><h2>Liên hệ · Contact</h2>
-<div class="card"><div class="phone">0983 · 306 · 577</div>
-<p><a class="btn main" href="https://zalo.me/0983306577" target="_blank" rel="noopener">Nhắn Zalo cho Trung</a> <a class="btn" href="tel:+84983306577">Gọi điện</a></p></div></section>
-<footer><div id="note"></div><p>Cập nhật ngày 25/12/2026. Trang cá nhân, không đại diện cho Ngân hàng Nhà nước Việt Nam hay bất kỳ ngân hàng nào.</p></footer>
+<section id="about-s"><h2 data-t="about"></h2><div class="bar"></div><div class="grid" id="about"></div></section>
+<section id="services-s"><h2 data-t="services"></h2><div class="bar"></div><div class="grid" id="services"></div></section>
+<section id="rules-s"><h2 data-t="rules"></h2><div class="bar"></div><div class="grid" id="rules"></div></section>
+<section id="faq-s"><h2 data-t="faq"></h2><div class="bar"></div><div class="grid" id="faq"></div></section>
+<div class="contact" id="contact"><h2 data-t="contact"></h2><div class="phone">0983 · 306 · 577</div>
+<div class="cta"><a class="btn main" href="https://zalo.me/0983306577" target="_blank" rel="noopener" data-t="zalo"></a><a class="btn ghost" href="tel:+84983306577" data-t="call"></a></div></div>
+<footer><div id="note" class="grid"></div><p data-t="foot"></p></footer>
 </main>
 <script>
 const L=[["vi","Tiếng Việt","vi-VN"],["en","English","en-US"],["zh","中文","zh-CN"],["fr","Français","fr-FR"]];
@@ -87,27 +97,41 @@ r1:["Thông tư 20/2022/TT-NHNN; Nghị định 70/2014/NĐ-CP","https://baochin
 r2:["Thông tư 15/2011/TT-NHNN","https://www.customs.gov.vn/index.jsp?pageId=16&id=68709&cid=952"],
 r3:["Thông tư 05/2026/TT-NHNN; Luật Bảo hiểm tiền gửi 111/2025/QH15","https://div.gov.vn/tu-ngay-13-7-2026-han-muc-chi-tra-tien-bao-hiem-cua-bao-hiem-tien-gui-viet-nam-la-350-trieu-dong"],
 r4:["Thông tư 39/2016/TT-NHNN, sửa đổi bởi Thông tư 29/2026/TT-NHNN","https://thuvienphapluat.vn/chinh-sach-phap-luat-moi/vn/ho-tro-phap-luat/chinh-sach-moi/116245/da-co-thong-tu-29-2026-tt-nhnn-sua-quy-dinh-cho-vay-cua-ngan-hang-doi-voi-khach-hang"]};
+const T={
+vi:{title:"Tư vấn đúng, đủ và tiết kiệm.",about:"Về Trung",services:"Dịch vụ",rules:"Quy định cần biết",faq:"Câu hỏi thường gặp",contact:"Liên hệ",zalo:"Nhắn Zalo cho Trung",call:"Gọi điện",see:"Xem dịch vụ",source:"Nguồn: ",foot:"Cập nhật ngày 25/12/2026. Trang cá nhân, không đại diện cho Ngân hàng Nhà nước Việt Nam hay bất kỳ ngân hàng nào."},
+en:{title:"Clear, complete and cost-conscious advice.",about:"About Trung",services:"Services",rules:"Regulations to know",faq:"Frequently asked questions",contact:"Contact",zalo:"Message Trung on Zalo",call:"Call",see:"View services",source:"Source: ",foot:"Updated 25 December 2026. A personal page that does not represent the State Bank of Vietnam or any other bank."},
+zh:{title:"建议准确、完整、省钱。",about:"关于 Trung",services:"服务",rules:"须知规定",faq:"常见问题",contact:"联系方式",zalo:"用 Zalo 联系 Trung",call:"打电话",see:"查看服务",source:"来源：",foot:"更新日期：2026 年 12 月 25 日。这是个人网页，不代表越南国家银行或任何银行。"},
+fr:{title:"Un conseil juste, complet et économique.",about:"À propos de Trung",services:"Services",rules:"Règles à connaître",faq:"Questions fréquentes",contact:"Contact",zalo:"Écrire à Trung sur Zalo",call:"Appeler",see:"Voir les services",source:"Source : ",foot:"Mis à jour le 25 décembre 2026. Page personnelle, qui ne représente ni la Banque d'État du Vietnam ni aucune banque."}};
+const FIG={2:{vi:"5.000 USD",en:"USD 5,000",zh:"5000 美元",fr:"5 000 USD"},3:{vi:"350 triệu ₫",en:"VND 350 million",zh:"3.5 亿越南盾",fr:"350 millions ₫"},4:{vi:"400 triệu ₫",en:"VND 400 million",zh:"4 亿越南盾",fr:"400 millions ₫"}};
 let on={vi:true};
 try{const s=JSON.parse(localStorage.getItem("tb-lang"));if(s&&L.some(l=>s[l[0]]))on=s}catch(e){}
 const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x)n.textContent=x;return n};
+const $=id=>document.getElementById(id);
 function say(text,lang){const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=.9;s.speak(u)}
 function draw(){
- for(const k in S){const box=document.getElementById(k);box.textContent="";
-  for(const c of S[k]){const card=el("div","card");
+ const main=L.find(l=>on[l[0]])[0],t=T[main];
+ document.documentElement.lang=main;
+ $("title").textContent=t.title;
+ document.querySelectorAll("[data-t]").forEach(n=>n.textContent=t[n.dataset.t]);
+ $("menu").textContent="";
+ for(const [k,id] of [["about","about-s"],["services","services-s"],["rules","rules-s"],["faq","faq-s"],["contact","contact"]]){const a=el("a","",t[k]);a.href="#"+id;$("menu").append(a)}
+ for(const k in S){const box=$(k);box.textContent="";
+  S[k].forEach((c,i)=>{const card=el("div",k==="hero"?"":"card");
+   if(k==="rules"&&FIG[i])card.append(el("div","fig",FIG[i][main]));
    for(const [id,name,voice] of L){if(!on[id])continue;
     const row=el("div","lg"),d=el("div");row.lang=id;d.append(el("b","",c[id][0]));
     if(id==="zh")d.append(el("span","py",c.py[0]));
     d.append(el("div","",c[id][1]));
     if(id==="zh")d.append(el("span","py",c.py[1]));
     row.append(d);
-    if(window.speechSynthesis){const b=el("button","say","🔊");b.setAttribute("aria-label","Đọc "+name);b.onclick=()=>say(c[id][0]+". "+c[id][1],voice);row.append(b)}
+    if(window.speechSynthesis){const b=el("button","say","🔊");b.setAttribute("aria-label",name);b.onclick=()=>say(c[id][0]+". "+c[id][1],voice);row.append(b)}
     card.append(row)}
-   if(c.src){const p=el("div","src","Nguồn: "),a=el("a","",SRC[c.src][0]);a.href=SRC[c.src][1];a.target="_blank";a.rel="noopener";p.append(a);card.append(p)}
-   box.append(card)}}
+   if(c.src){const p=el("div","src",t.source),a=el("a","",SRC[c.src][0]);a.href=SRC[c.src][1];a.target="_blank";a.rel="noopener";p.append(a);card.append(p)}
+   box.append(card)})}
 }
-for(const [id,name] of L){const b=el("button","",name);b.setAttribute("aria-pressed",!!on[id]);
+for(const [id] of L){const b=el("button","",{vi:"VI",en:"EN",zh:"中文",fr:"FR"}[id]);b.setAttribute("aria-pressed",!!on[id]);
  b.onclick=()=>{const next={...on,[id]:!on[id]};if(!L.some(l=>next[l[0]]))return;on=next;b.setAttribute("aria-pressed",!!on[id]);try{localStorage.setItem("tb-lang",JSON.stringify(on))}catch(e){}draw()};
- document.getElementById("langs").append(b)}
+ $("langs").append(b)}
 draw();
 </script>
 </body>
