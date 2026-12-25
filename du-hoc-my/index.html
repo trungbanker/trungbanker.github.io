@@ -49,10 +49,10 @@ footer{font-size:.83rem;color:var(--mute);padding:28px 0 40px}
 .btn,.card{border-radius:12px}
 #burger{display:none;border:1px solid var(--line);background:#fff;border-radius:8px;padding:2px 12px;font-size:1.3rem;color:var(--navy)}
 @media(max-width:700px){#burger{display:block}#menu{display:none;flex-direction:column;gap:0;white-space:normal}#menu.open{display:flex}#menu a{padding:10px 0;border-top:1px solid var(--line)}}
-</style>
+.svc{font-size:.82rem;color:var(--navy);font-weight:600;margin-top:2px}</style>
 </head>
 <body>
-<div class="top"><div class="w"><div class="id"><div><a class="brand" href="../">TRUNG <span>BANKER</span></a><a class="tel" href="tel:+84983306577">0983 306 577</a></div><div class="slogan" data-t="slogan"></div></div><div id="langs" aria-label="Language"></div><button id="burger" aria-label="Menu" aria-expanded="false">☰</button><nav id="menu"></nav></div></div>
+<div class="top"><div class="w"><div class="id"><div><a class="brand" href="../">TRUNG <span>BANKER</span></a><a class="tel" href="tel:+84983306577">0983 306 577</a></div><div class="slogan" data-t="slogan"></div><div class="svc" data-t="svc"></div></div><div id="langs" aria-label="Language"></div><button id="burger" aria-label="Menu" aria-expanded="false">☰</button><nav id="menu"></nav></div></div>
 <header><div class="w"><div class="kicker">United States</div><h1 id="title"></h1><div id="hero"></div>
 <div class="cta"><a class="btn main" href="https://zalo.me/0983306577" target="_blank" rel="noopener" data-t="zalo"></a><a class="btn ghost" href="../" data-t="home"></a></div></div></header>
 <main class="w">
@@ -91,6 +91,7 @@ Object.assign(T.vi,{schools:"Trường người Việt hay chọn"});Object.assi
 T.vi.site="Trang trường: ";T.en.site="University website: ";T.zh.site="学校网站：";T.fr.site="Site de l'université : ";
 T.vi.prep="Chuẩn bị hồ sơ";T.en.prep="Getting ready";T.zh.prep="申请准备";T.fr.prep="Préparer le dossier";
 T.vi.title="Du học Mỹ";T.en.title="Study in the United States";T.zh.title="赴美留学";T.fr.title="Étudier aux États-Unis";
+T.vi.svc="Chuyển tiền du học, định cư · Sản phẩm ngân hàng";T.en.svc="Study and settlement transfers · Banking products";T.zh.svc="留学、移民汇款 · 银行产品";T.fr.svc="Transferts études et installation · Produits bancaires";
 function draw(){
  const main=L.find(l=>on[l[0]])[0],t=T[main];
  document.documentElement.lang=main;

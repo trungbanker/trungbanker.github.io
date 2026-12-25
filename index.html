@@ -66,10 +66,10 @@ header{padding:48px 0 96px}
 .steps div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;counter-increment:s}
 .steps div::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:700;margin-bottom:10px}
 .steps b{display:block}
-</style>
+.svc{font-size:.82rem;color:var(--navy);font-weight:600;margin-top:2px}</style>
 </head>
 <body>
-<div class="top"><div class="w"><div class="id"><div><a class="brand" href="#">TRUNG <span>BANKER</span></a><a class="tel" href="tel:+84983306577">0983 306 577</a></div><div class="slogan" data-t="slogan"></div></div><div id="langs" aria-label="Language"></div><button id="burger" aria-label="Menu" aria-expanded="false">☰</button><nav id="menu"></nav></div></div>
+<div class="top"><div class="w"><div class="id"><div><a class="brand" href="#">TRUNG <span>BANKER</span></a><a class="tel" href="tel:+84983306577">0983 306 577</a></div><div class="slogan" data-t="slogan"></div><div class="svc" data-t="svc"></div></div><div id="langs" aria-label="Language"></div><button id="burger" aria-label="Menu" aria-expanded="false">☰</button><nav id="menu"></nav></div></div>
 <header><div class="w"><div class="kicker">Sài Gòn · Hà Nội</div><h1 id="title"></h1><div id="hero"></div>
 <div class="cta"><a class="btn main" href="https://zalo.me/0983306577" target="_blank" rel="noopener" data-t="zalo"></a><a class="btn ghost" href="#services" data-t="see"></a><a class="btn ghost" href="du-hoc-uc/" data-t="au"></a><a class="btn ghost" href="visa-uc/" data-t="visa"></a></div></div></header>
 <main class="w">
@@ -161,6 +161,7 @@ $("pGo").onclick=()=>{const i={vi:0,en:1,zh:2,fr:3}[(L.find(l=>on[l[0]])||L[0])[
  window.open("https://zalo.me/0983306577","_blank","noopener")};
 $("burger").onclick=()=>$("burger").setAttribute("aria-expanded",$("menu").classList.toggle("open"));
 $("menu").addEventListener("click",e=>{if(e.target.tagName==="A"){$("menu").classList.remove("open");$("burger").setAttribute("aria-expanded","false")}});
+T.vi.svc="Chuyển tiền du học, định cư · Sản phẩm ngân hàng";T.en.svc="Study and settlement transfers · Banking products";T.zh.svc="留学、移民汇款 · 银行产品";T.fr.svc="Transferts études et installation · Produits bancaires";
 function draw(){
  extra();
  const main=L.find(l=>on[l[0]])[0],t=T[main];
