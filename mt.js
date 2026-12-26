@@ -6,6 +6,8 @@
 (function(){
   var BAOTRI=false;
   var TATDC=true;
+  var NUOCMO=['uc']; /* nước đang hiển thị (mọi nội dung), với mọi người; mở thêm: thêm mã vào đây */
+  window.TB_MO=NUOCMO;
   var TAMDONG=['kham-pha-my']; /* trang tạm đóng với mọi người; mở lại: xóa tên khỏi danh sách */
   var DUYET=['uc'];
   var ALL=['uc','my','anh','phap','new-zealand','canada','duc','singapore'];
@@ -22,7 +24,7 @@
   var dong=ALL.filter(function(c){return DUYET.indexOf(c)<0});
   var chan=(!see&&BAOTRI)||(seg==='dinh-cu-my'&&dong.indexOf('my')>=0&&(TATDC||!see));
   var an_dc=!see||TATDC;
-  var tam=TAMDONG.indexOf(seg)>=0; if(tam) chan=true;
+  var tam=TAMDONG.indexOf(seg)>=0; if(tam||(nuoc&&NUOCMO.indexOf(nuoc)<0)) chan=true;
   var st=document.createElement('style'), bar='#mtbar{position:fixed;left:0;right:0;bottom:0;z-index:999;background:#b45309;color:#fff;font:14px/1.4 system-ui,sans-serif;padding:8px 12px;text-align:center}#mtbar a{color:#fff}';
   if(chan){
     st.textContent='html,body{background:#0f1f33!important}body>*{display:none!important}body>#mt{display:flex!important;flex-direction:column;justify-content:center;align-items:center;min-height:100vh;box-sizing:border-box;padding:24px;text-align:center;color:#fff;font:17px/1.7 system-ui,sans-serif}#mt b{font-size:28px;letter-spacing:2px;margin-bottom:16px}#mt p{margin:4px 0}';
@@ -42,6 +44,14 @@
     st.textContent=bar;
   }
   if(!chan) st.textContent+=TAMDONG.map(function(t){return 'a[href$="'+t+'/"]'}).join(',')+(TAMDONG.length?'{display:none!important}':'');
+  if(!chan){
+    var an_nuoc=[];
+    ALL.forEach(function(c){
+      if(NUOCMO.indexOf(c)>=0) return;
+      an_nuoc.push('a[href$="-'+c+'/"]','a[href*="-'+c+'/#"]','a[href^="'+c+'/"]','a[href^="../'+c+'/"]','a[href^="/'+c+'/"]');
+    });
+    if(an_nuoc.length) st.textContent+=an_nuoc.join(',')+'{display:none!important}';
+  }
   document.head.appendChild(st);
   document.addEventListener('DOMContentLoaded',function(){
     if(see||chan){
