@@ -7,7 +7,7 @@
   var TATHET=false; /* tắt cả trang với MỌI người, kể cả link quản trị; mở lại: đổi thành false */
   var BAOTRI=true;
   var TATDC=true;
-  var NUOCMO=['uc']; /* nước đang hiển thị (mọi nội dung), với mọi người; mở thêm: thêm mã vào đây */
+  var NUOCMO=['uc','new-zealand']; /* nước đang hiển thị (mọi nội dung), với mọi người; mở thêm: thêm mã vào đây */
   window.TB_MO=NUOCMO;
   var TAMDONG=['kham-pha-my']; /* trang tạm đóng với mọi người; mở lại: xóa tên khỏi danh sách */
   var DUYET=['uc'];
