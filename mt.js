@@ -4,6 +4,7 @@
    Đóng cả trang để bảo trì: đổi BAOTRI thành true.
    Xem tất cả: ?xemtruoc=1 ; xem như khách: ?xemtruoc=0 */
 (function(){
+  var TATHET=true; /* tắt cả trang với MỌI người, kể cả link quản trị; mở lại: đổi thành false */
   var BAOTRI=true;
   var TATDC=true;
   var NUOCMO=['uc']; /* nước đang hiển thị (mọi nội dung), với mọi người; mở thêm: thêm mã vào đây */
@@ -17,12 +18,13 @@
     if(q==='0') localStorage.removeItem('tb-preview');
     see=see||localStorage.getItem('tb-preview')==='1';
   }catch(e){}
+  if(TATHET) see=false;
   var path=location.pathname.replace(/index\.html$/,'');
   var seg=path.split('/')[1]||'';
   var page=ALL.indexOf(seg)>=0?seg:'';
   var nuoc=page||(seg==='uc-chi-tiet'?'uc':(seg.match(/^(?:chi-tiet|tong-quan|visa|du-hoc|dinh-cu|kham-pha)-(.+)$/)||[])[1]||'');
   var dong=ALL.filter(function(c){return DUYET.indexOf(c)<0});
-  var chan=(!see&&BAOTRI)||(seg==='dinh-cu-my'&&dong.indexOf('my')>=0&&(TATDC||!see));
+  var chan=TATHET||(!see&&BAOTRI)||(seg==='dinh-cu-my'&&dong.indexOf('my')>=0&&(TATDC||!see));
   var an_dc=!see||TATDC;
   var tam=TAMDONG.indexOf(seg)>=0; if(tam||(nuoc&&NUOCMO.indexOf(nuoc)<0)) chan=true;
   var st=document.createElement('style'), bar='#mtbar{position:fixed;left:0;right:0;bottom:0;z-index:999;background:#b45309;color:#fff;font:14px/1.4 system-ui,sans-serif;padding:8px 12px;text-align:center}#mtbar a{color:#fff}';
@@ -59,7 +61,7 @@
       d.id=chan?'mt':'mtbar';
       d.innerHTML=!chan
         ?(BAOTRI?'Đang xem bằng link quản trị. Khách đang thấy trang tạm đóng. ':TATDC?'Đang xem trước. Mục Định cư chỉ mở cho: '+DUYET.join(', ')+'. ':dong.length?'Đang xem toàn bộ. Khách chưa thấy mục Định cư của nước chưa duyệt. ':'Đang xem trước. Khách đang thấy toàn bộ trang. ')+'<a href="?xemtruoc=0">Xem như khách</a>'
-        :'<b>TRUNG BANKER</b><p>Nội dung đang được cập nhật. Vui lòng quay lại sau.</p><p lang="en">We are updating this page. Please check back soon.</p><p lang="zh-CN">网页正在更新，请稍后再访问。</p><p lang="fr">Page en cours de mise à jour. Merci de revenir bientôt.</p><p style="margin-top:24px"><a href="/" style="display:inline-block;padding:12px 22px;border-radius:12px;background:#b8914a;color:#0a1f3d;font-weight:700;text-decoration:none">Về trang chủ</a></p>';
+        :'<b>TRUNG BANKER</b><p>Nội dung đang được cập nhật. Vui lòng quay lại sau.</p><p lang="en">We are updating this page. Please check back soon.</p><p lang="zh-CN">网页正在更新，请稍后再访问。</p><p lang="fr">Page en cours de mise à jour. Merci de revenir bientôt.</p>'+(TATHET?'':'<p style="margin-top:24px"><a href="/" style="display:inline-block;padding:12px 22px;border-radius:12px;background:#b8914a;color:#0a1f3d;font-weight:700;text-decoration:none">Về trang chủ</a></p>');
       document.body.appendChild(d);
     }
     if(chan||!an_dc||!nuoc||dong.indexOf(nuoc)<0) return;
