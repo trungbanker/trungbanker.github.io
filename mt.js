@@ -37,6 +37,7 @@
       if(c==='uc') sel.push('a[href$="uc-chi-tiet/#dinhcu"]');
       else sel.push('a[href$="'+c+'/#prep-s"]:not([href*="du-hoc"]):not([href*="visa"])');
       if(c==='my') sel.push('a[href$="dinh-cu-my/"]');
+      sel.push('a[href$="chi-tiet-'+c+'/#settle"]');
     });
     if(nuoc&&dong.indexOf(nuoc)>=0){
       sel.push('a[href="#dinhcu"]','a[href="#settle"]');
@@ -73,6 +74,7 @@
       an(h);
       for(var e=h.nextElementSibling;e&&e.tagName!=='H2'&&!/^(nt|note)$/.test(e.className);e=e.nextElementSibling) an(e);
     });
+    each('[data-dc]',an); each('a[href="#road"]',an);
     each('.tile',function(t){
       var h=t.querySelector('h3 .vi');
       var s=h?h.textContent.trim():'';
