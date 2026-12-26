@@ -79,7 +79,7 @@ T.en.ddau="Australia: visa, study, migration";T.en.ddus="USA: visa, study, immig
 T.zh.ddau="澳大利亚：签证、留学、移民";T.zh.ddus="美国：签证、留学、移民";T.zh.oV="签证";T.zh.oS="留学";T.zh.oM="移民";
 T.fr.ddau="Australie : visa, études, immigration";T.fr.ddus="USA : visa, études, immigration";T.fr.oV="Visas";T.fr.oS="Études";T.fr.oM="Immigration";
 const DD={uk:[["anh/#facts-s","oV"],["anh/#steps-s","oS"],["anh/#prep-s","oM"]],fr:[["phap/#facts-s","oV"],["phap/#steps-s","oS"],["phap/#prep-s","oM"]],nz:[["new-zealand/#facts-s","oV"],["new-zealand/#steps-s","oS"],["new-zealand/#prep-s","oM"]],au:[["uc/","oH"],["kham-pha-uc/","oK"],["bds-uc/","oB"],["uc-chi-tiet/#visa","oV"],["du-hoc-uc/","oS"],["uc-chi-tiet/#dinhcu","oM"],["uc-chi-tiet/","oD"]],us:[["visa-my/","oV"],["du-hoc-my/","oS"],["dinh-cu-my/","oM"]]};
-DD.nz=[["tong-quan-new-zealand/","oH"],["kham-pha-new-zealand/","oK"],["chi-tiet-new-zealand/#visa","oV"],["du-hoc-new-zealand/","oS"],["chi-tiet-new-zealand/#settle","oM"],["chi-tiet-new-zealand/","oD"]];
+DD.nz=[["tong-quan-new-zealand/","oH"],["kham-pha-new-zealand/","oKp-new-zealand"],["chi-tiet-new-zealand/#visa","oV"],["du-hoc-new-zealand/","oS"],["chi-tiet-new-zealand/#settle","oM"],["chi-tiet-new-zealand/","oD"]];
 let ddFrom=null,ddY=0;
 function ddItems(k,t){
  if(k==="dc")return CTRY.map(c=>({name:t[c[0]],links:DD[c[1]].map(([h,o])=>[h,t[o]])}));
