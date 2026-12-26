@@ -1,9 +1,11 @@
 /* Khách xem được toàn bộ trang, TRỪ nội dung Định cư của nước chưa duyệt.
    Duyệt nước nào thì thêm mã vào DUYET: uc, my, anh, phap, new-zealand, canada, duc, singapore.
+   TATDC=true: tắt mục Định cư với MỌI người, kể cả xem bằng link quản trị (mở lại: đổi thành false).
    Đóng cả trang để bảo trì: đổi BAOTRI thành true.
    Xem tất cả: ?xemtruoc=1 ; xem như khách: ?xemtruoc=0 */
 (function(){
   var BAOTRI=false;
+  var TATDC=true;
   var DUYET=['uc','my','anh','phap','new-zealand','canada','duc','singapore'];
   var ALL=['uc','my','anh','phap','new-zealand','canada','duc','singapore'];
   var q=(location.search.match(/[?&]xemtruoc=([01])/)||[])[1], see=q==='1';
@@ -16,14 +18,13 @@
   var seg=path.split('/')[1]||'';
   var page=ALL.indexOf(seg)>=0?seg:'';
   var nuoc=page||(seg==='uc-chi-tiet'?'uc':(seg.match(/^(?:chi-tiet|tong-quan|visa|du-hoc|dinh-cu|kham-pha)-(.+)$/)||[])[1]||'');
-  var dong=ALL.filter(function(c){return DUYET.indexOf(c)<0});
-  var chan=BAOTRI||(seg==='dinh-cu-my'&&dong.indexOf('my')>=0);
+  var dong=ALL.filter(function(c){return TATDC||DUYET.indexOf(c)<0});
+  var chan=(!see&&BAOTRI)||(seg==='dinh-cu-my'&&dong.indexOf('my')>=0&&(TATDC||!see));
+  var an_dc=!see||TATDC;
   var st=document.createElement('style'), bar='#mtbar{position:fixed;left:0;right:0;bottom:0;z-index:999;background:#b45309;color:#fff;font:14px/1.4 system-ui,sans-serif;padding:8px 12px;text-align:center}#mtbar a{color:#fff}';
-  if(see){
-    st.textContent=bar;
-  }else if(chan){
+  if(chan){
     st.textContent='html,body{background:#0f1f33!important}body>*{display:none!important}body>#mt{display:flex!important;flex-direction:column;justify-content:center;align-items:center;min-height:100vh;box-sizing:border-box;padding:24px;text-align:center;color:#fff;font:17px/1.7 system-ui,sans-serif}#mt b{font-size:28px;letter-spacing:2px;margin-bottom:16px}#mt p{margin:4px 0}';
-  }else{
+  }else if(an_dc){
     var sel=['.mt-an'];
     dong.forEach(function(c){
       if(c==='uc') sel.push('a[href$="uc-chi-tiet/#dinhcu"]');
@@ -34,20 +35,21 @@
       sel.push('a[href="#dinhcu"]','a[href="#settle"]');
       if(page&&page!=='uc') sel.push('#prep-s','a[href="#prep-s"]');
     }
-    st.textContent=sel.join(',')+'{display:none!important}';
+    st.textContent=sel.join(',')+'{display:none!important}'+(see?bar:'');
+  }else{
+    st.textContent=bar;
   }
   document.head.appendChild(st);
   document.addEventListener('DOMContentLoaded',function(){
     if(see||chan){
       var d=document.createElement('div');
-      d.id=see?'mtbar':'mt';
-      d.innerHTML=see
-        ?(dong.length?'Đang xem toàn bộ. Khách chưa thấy mục Định cư của nước chưa duyệt. ':'Đang xem trước. Khách đang thấy toàn bộ trang. ')+'<a href="?xemtruoc=0">Xem như khách</a>'
+      d.id=chan?'mt':'mtbar';
+      d.innerHTML=!chan
+        ?(TATDC?'Đang xem trước. Mục Định cư đang tắt với mọi người. ':dong.length?'Đang xem toàn bộ. Khách chưa thấy mục Định cư của nước chưa duyệt. ':'Đang xem trước. Khách đang thấy toàn bộ trang. ')+'<a href="?xemtruoc=0">Xem như khách</a>'
         :'<b>TRUNG BANKER</b><p>Nội dung đang được cập nhật. Vui lòng quay lại sau.</p><p lang="en">We are updating this page. Please check back soon.</p><p lang="zh-CN">网页正在更新，请稍后再访问。</p><p lang="fr">Page en cours de mise à jour. Merci de revenir bientôt.</p><p style="margin-top:24px"><a href="/" style="display:inline-block;padding:12px 22px;border-radius:12px;background:#b8914a;color:#0a1f3d;font-weight:700;text-decoration:none">Về trang chủ</a></p>';
       document.body.appendChild(d);
-      return;
     }
-    if(!nuoc||dong.indexOf(nuoc)<0) return;
+    if(chan||!an_dc||!nuoc||dong.indexOf(nuoc)<0) return;
     function an(e){e.classList.add('mt-an')}
     function each(s,f){Array.prototype.forEach.call(document.querySelectorAll(s),f)}
     each('h2#dinhcu,h2#settle',function(h){
