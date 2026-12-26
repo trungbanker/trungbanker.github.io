@@ -4,7 +4,7 @@
   var ON=true;
   if(!ON) return;
   var MO=['/chuyen-tien/'];
-  var AN={'/chuyen-tien/':'#funds-s,#study-s,#chips,#menu,#burger'};
+  var AN={'/chuyen-tien/':'#study-s,#chips,#menu,#burger'};
   var path=location.pathname.replace(/index\.html$/,'');
   var q=(location.search.match(/[?&]xemtruoc=([01])/)||[])[1], see=q==='1';
   try{
@@ -27,7 +27,7 @@
     d.id=see?'mtbar':'mt';
     d.innerHTML=see
       ?'Đang xem trước. Khách đang thấy trang bảo trì. <a href="?xemtruoc=0">Xem như khách</a>'
-      :'<b>TRUNG BANKER</b><p>Trang đang được cập nhật. Vui lòng quay lại sau.</p><p lang="en">We are updating this site. Please check back soon.</p><p lang="zh-CN">网站正在更新，请稍后再访问。</p><p lang="fr">Site en cours de mise à jour. Merci de revenir bientôt.</p><p style="margin-top:24px"><a href="/chuyen-tien/" style="display:inline-block;padding:12px 22px;border-radius:12px;background:#b8914a;color:#0a1f3d;font-weight:700;text-decoration:none">Xem Mục đích chuyển tiền</a></p>';
+      :'<b>TRUNG BANKER</b><p>Trang đang được cập nhật. Vui lòng quay lại sau.</p><p lang="en">We are updating this site. Please check back soon.</p><p lang="zh-CN">网站正在更新，请稍后再访问。</p><p lang="fr">Site en cours de mise à jour. Merci de revenir bientôt.</p><p style="margin-top:24px"><a href="/chuyen-tien/" style="display:inline-block;padding:12px 22px;border-radius:12px;background:#b8914a;color:#0a1f3d;font-weight:700;text-decoration:none">Xem Mục đích chuyển tiền</a></p><p><a href="/chuyen-tien/#funds-s" style="display:inline-block;padding:12px 22px;border-radius:12px;border:2px solid #b8914a;color:#fff;font-weight:700;text-decoration:none">Xem Nguồn tiền hợp pháp</a></p>';
     document.body.appendChild(d);
   });
 })();
