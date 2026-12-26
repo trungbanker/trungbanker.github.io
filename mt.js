@@ -4,7 +4,7 @@
    Xem tất cả: ?xemtruoc=1 ; xem như khách: ?xemtruoc=0 */
 (function(){
   var BAOTRI=false;
-  var DUYET=[];
+  var DUYET=['uc','my','anh','phap','new-zealand','canada','duc','singapore'];
   var ALL=['uc','my','anh','phap','new-zealand','canada','duc','singapore'];
   var q=(location.search.match(/[?&]xemtruoc=([01])/)||[])[1], see=q==='1';
   try{
@@ -42,7 +42,7 @@
       var d=document.createElement('div');
       d.id=see?'mtbar':'mt';
       d.innerHTML=see
-        ?'Đang xem toàn bộ. Khách chưa thấy mục Định cư của nước chưa duyệt. <a href="?xemtruoc=0">Xem như khách</a>'
+        ?(dong.length?'Đang xem toàn bộ. Khách chưa thấy mục Định cư của nước chưa duyệt. ':'Đang xem trước. Khách đang thấy toàn bộ trang. ')+'<a href="?xemtruoc=0">Xem như khách</a>'
         :'<b>TRUNG BANKER</b><p>Nội dung đang được cập nhật. Vui lòng quay lại sau.</p><p lang="en">We are updating this page. Please check back soon.</p><p lang="zh-CN">网页正在更新，请稍后再访问。</p><p lang="fr">Page en cours de mise à jour. Merci de revenir bientôt.</p><p style="margin-top:24px"><a href="/" style="display:inline-block;padding:12px 22px;border-radius:12px;background:#b8914a;color:#0a1f3d;font-weight:700;text-decoration:none">Về trang chủ</a></p>';
       document.body.appendChild(d);
       return;
