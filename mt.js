@@ -4,8 +4,8 @@
    Đóng cả trang để bảo trì: đổi BAOTRI thành true.
    Xem tất cả: ?xemtruoc=1 ; xem như khách: ?xemtruoc=0 */
 (function(){
-  var TATHET=true; /* tắt cả trang với MỌI người, kể cả link quản trị; mở lại: đổi thành false */
-  var BAOTRI=true;
+  var TATHET=false; /* tắt cả trang với MỌI người, kể cả link quản trị; mở lại: đổi thành false */
+  var BAOTRI=false;
   var TATDC=true;
   var NUOCMO=['uc']; /* nước đang hiển thị (mọi nội dung), với mọi người; mở thêm: thêm mã vào đây */
   window.TB_MO=NUOCMO;
