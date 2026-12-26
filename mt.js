@@ -7,7 +7,7 @@
   var TATHET=false; /* tắt cả trang với MỌI người, kể cả link quản trị; mở lại: đổi thành false */
   var BAOTRI=true;
   var TATDC=true;
-  var NUOCMO=['uc','new-zealand']; /* nước đang hiển thị (mọi nội dung), với mọi người; mở thêm: thêm mã vào đây */
+  var NUOCMO=['uc','new-zealand','canada']; /* nước đang hiển thị (mọi nội dung), với mọi người; mở thêm: thêm mã vào đây */
   window.TB_MO=NUOCMO;
   var TAMDONG=['kham-pha-my']; /* trang tạm đóng với mọi người; mở lại: xóa tên khỏi danh sách */
   var DUYET=['uc'];
@@ -23,7 +23,7 @@
   var seg=path.split('/')[1]||'';
   var page=ALL.indexOf(seg)>=0?seg:'';
   var nuoc=page||(seg==='uc-chi-tiet'?'uc':(seg.match(/^(?:chi-tiet|tong-quan|visa|du-hoc|dinh-cu|kham-pha)-(.+)$/)||[])[1]||'');
-  var DUYETQT=['new-zealand']; /* Định cư chỉ quản trị xem; duyệt cho khách: chuyển mã sang DUYET */
+  var DUYETQT=['new-zealand','canada']; /* Định cư chỉ quản trị xem; duyệt cho khách: chuyển mã sang DUYET */
   var dong=ALL.filter(function(c){return DUYET.indexOf(c)<0&&!(see&&DUYETQT.indexOf(c)>=0)});
   var chan=TATHET||(!see&&BAOTRI)||(seg==='dinh-cu-my'&&dong.indexOf('my')>=0&&(TATDC||!see));
   var an_dc=!see||TATDC;
