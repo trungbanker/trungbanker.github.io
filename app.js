@@ -142,6 +142,7 @@ C(["7. Tính tổng chi phí","Tổng tiền cần có = số ngoại tệ × t�
 ["7. Calculer le coût total","Total = montant en devises × cours de vente + frais de virement + frais de télex + frais de banque intermédiaire ou bénéficiaire (à votre charge). Comparez ce total, pas seulement les frais de virement."])];
 S.study.push(...add);
 Object.assign(T.vi,{docsOnly:"Xem giấy tờ"});Object.assign(T.en,{docsOnly:"Documents"});Object.assign(T.zh,{docsOnly:"查看文件"});Object.assign(T.fr,{docsOnly:"Pièces à fournir"});
+T.vi.video="Video";T.en.video="Videos";T.zh.video="视频";T.fr.video="Vidéos";
 function draw(){
  extra();
  const main=L.find(l=>on[l[0]])[0],t=T[main];
@@ -150,6 +151,7 @@ function draw(){
  document.querySelectorAll("[data-t]").forEach(n=>n.textContent=t[n.dataset.t]);
  $("menu").textContent="";
  for(const [k,id] of [["dc",""],["ct",""],["services","services-s"],["about","about-s"],["contact","contact"]]){if(!id){$("menu").append(ddBtn(k,t));continue}const a=el("a","",t[k]);a.href="#"+id;$("menu").append(a)}
+ {const a=el("a","",t.video);a.href="video/";$("menu").insertBefore(a,$("menu").children[2])}
  for(const k in S){const box=$(k);if(!box)continue;box.textContent="";
   S[k].forEach((c,i)=>{const card=el("div",k==="hero"?"":"card");
    if(k==="rules"&&FIG[i])card.append(el("div","fig",FIG[i][main]));
