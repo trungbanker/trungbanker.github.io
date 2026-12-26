@@ -94,4 +94,4 @@ function draw(){h.className=IDS.filter(function(l){return on[l]}).join(" ");var 
  document.querySelectorAll(".say4").forEach(function(d){d.textContent="";if(!window.speechSynthesis)return;IDS.forEach(function(l){if(!on[l])return;var b=document.createElement("button");b.textContent="🔊 "+NAME[l];b.onclick=function(){say(d.parentNode,l)};d.append(b)})})}
 IDS.forEach(function(l){var b=document.createElement("button");b.textContent=NAME[l];b.dataset.l=l;b.onclick=function(){var n=Object.assign({},on);n[l]=!n[l];if(!IDS.some(function(i){return n[i]}))return;on=n;try{localStorage.setItem("tb-lang",JSON.stringify(on))}catch(e){}draw()};box.append(b)});
 document.querySelectorAll("details.vc").forEach(function(c){var d=document.createElement("div");d.className="say4";c.insertBefore(d,c.querySelector(".src"))});
-draw()})();</script></body></html>
+draw()})();</script><script src="/uc-pro.js?v=20261226"></script></body></html>
