@@ -1,34 +1,74 @@
-/* Chế độ bảo trì. Mở lại toàn bộ: đổi ON thành false.
-   Mở dần từng mục: thêm đường dẫn vào MO; phần chưa mở trên trang đó khai ở AN. */
+/* Khách xem được toàn bộ trang, TRỪ nội dung Định cư của nước chưa duyệt.
+   Duyệt nước nào thì thêm mã vào DUYET: uc, my, anh, phap, new-zealand, canada, duc, singapore.
+   Đóng cả trang để bảo trì: đổi BAOTRI thành true.
+   Xem tất cả: ?xemtruoc=1 ; xem như khách: ?xemtruoc=0 */
 (function(){
-  var ON=true;
-  if(!ON) return;
-  var MO=['/chuyen-tien/'];
-  var AN={'/chuyen-tien/':'#study-s,#chips,#menu,#burger'};
-  var path=location.pathname.replace(/index\.html$/,'');
+  var BAOTRI=false;
+  var DUYET=[];
+  var ALL=['uc','my','anh','phap','new-zealand','canada','duc','singapore'];
   var q=(location.search.match(/[?&]xemtruoc=([01])/)||[])[1], see=q==='1';
   try{
     if(q==='1') localStorage.setItem('tb-preview','1');
     if(q==='0') localStorage.removeItem('tb-preview');
     see=see||localStorage.getItem('tb-preview')==='1';
   }catch(e){}
-  var st=document.createElement('style');
-  if(!see&&MO.indexOf(path)>=0){
-    st.textContent=AN[path]+'{display:none!important}';
-    document.head.appendChild(st);
-    return;
+  var path=location.pathname.replace(/index\.html$/,'');
+  var seg=path.split('/')[1]||'';
+  var page=ALL.indexOf(seg)>=0?seg:'';
+  var nuoc=page||(seg==='uc-chi-tiet'?'uc':(seg.match(/^(?:chi-tiet|tong-quan|visa|du-hoc|dinh-cu|kham-pha)-(.+)$/)||[])[1]||'');
+  var dong=ALL.filter(function(c){return DUYET.indexOf(c)<0});
+  var chan=BAOTRI||(seg==='dinh-cu-my'&&dong.indexOf('my')>=0);
+  var st=document.createElement('style'), bar='#mtbar{position:fixed;left:0;right:0;bottom:0;z-index:999;background:#b45309;color:#fff;font:14px/1.4 system-ui,sans-serif;padding:8px 12px;text-align:center}#mtbar a{color:#fff}';
+  if(see){
+    st.textContent=bar;
+  }else if(chan){
+    st.textContent='html,body{background:#0f1f33!important}body>*{display:none!important}body>#mt{display:flex!important;flex-direction:column;justify-content:center;align-items:center;min-height:100vh;box-sizing:border-box;padding:24px;text-align:center;color:#fff;font:17px/1.7 system-ui,sans-serif}#mt b{font-size:28px;letter-spacing:2px;margin-bottom:16px}#mt p{margin:4px 0}';
+  }else{
+    var sel=['.mt-an'];
+    dong.forEach(function(c){
+      if(c==='uc') sel.push('a[href$="uc-chi-tiet/#dinhcu"]');
+      else sel.push('a[href$="'+c+'/#prep-s"]:not([href*="du-hoc"]):not([href*="visa"])');
+      if(c==='my') sel.push('a[href$="dinh-cu-my/"]');
+    });
+    if(nuoc&&dong.indexOf(nuoc)>=0){
+      sel.push('a[href="#dinhcu"]','a[href="#settle"]');
+      if(page&&page!=='uc') sel.push('#prep-s','a[href="#prep-s"]');
+    }
+    st.textContent=sel.join(',')+'{display:none!important}';
   }
-  st.textContent=see
-    ?'#mtbar{position:fixed;left:0;right:0;bottom:0;z-index:999;background:#b45309;color:#fff;font:14px/1.4 system-ui,sans-serif;padding:8px 12px;text-align:center}#mtbar a{color:#fff}'
-    :'html,body{background:#0f1f33!important}body>*{display:none!important}body>#mt{display:flex!important;flex-direction:column;justify-content:center;align-items:center;min-height:100vh;box-sizing:border-box;padding:24px;text-align:center;color:#fff;font:17px/1.7 system-ui,sans-serif}#mt b{font-size:28px;letter-spacing:2px;margin-bottom:16px}#mt p{margin:4px 0}';
   document.head.appendChild(st);
   document.addEventListener('DOMContentLoaded',function(){
-    var d=document.createElement('div');
-    d.id=see?'mtbar':'mt';
-    d.innerHTML=see
-      ?'Đang xem trước. Khách đang thấy trang bảo trì. <a href="?xemtruoc=0">Xem như khách</a>'
-      :'<b>TRUNG BANKER</b><p>Trang đang được cập nhật. Vui lòng quay lại sau.</p><p lang="en">We are updating this site. Please check back soon.</p><p lang="zh-CN">网站正在更新，请稍后再访问。</p><p lang="fr">Site en cours de mise à jour. Merci de revenir bientôt.</p><p style="margin-top:24px"><a href="/chuyen-tien/" style="display:inline-block;padding:12px 22px;border-radius:12px;background:#b8914a;color:#0a1f3d;font-weight:700;text-decoration:none">Xem Mục đích chuyển tiền</a></p><p><a href="/chuyen-tien/#funds-s" style="display:inline-block;padding:12px 22px;border-radius:12px;border:2px solid #b8914a;color:#fff;font-weight:700;text-decoration:none">Xem Nguồn tiền hợp pháp</a></p>';
-    document.body.appendChild(d);
+    if(see||chan){
+      var d=document.createElement('div');
+      d.id=see?'mtbar':'mt';
+      d.innerHTML=see
+        ?'Đang xem toàn bộ. Khách chưa thấy mục Định cư của nước chưa duyệt. <a href="?xemtruoc=0">Xem như khách</a>'
+        :'<b>TRUNG BANKER</b><p>Nội dung đang được cập nhật. Vui lòng quay lại sau.</p><p lang="en">We are updating this page. Please check back soon.</p><p lang="zh-CN">网页正在更新，请稍后再访问。</p><p lang="fr">Page en cours de mise à jour. Merci de revenir bientôt.</p><p style="margin-top:24px"><a href="/" style="display:inline-block;padding:12px 22px;border-radius:12px;background:#b8914a;color:#0a1f3d;font-weight:700;text-decoration:none">Về trang chủ</a></p>';
+      document.body.appendChild(d);
+      return;
+    }
+    if(!nuoc||dong.indexOf(nuoc)<0) return;
+    function an(e){e.classList.add('mt-an')}
+    function each(s,f){Array.prototype.forEach.call(document.querySelectorAll(s),f)}
+    each('h2#dinhcu,h2#settle',function(h){
+      an(h);
+      for(var e=h.nextElementSibling;e&&e.tagName!=='H2'&&!/^(nt|note)$/.test(e.className);e=e.nextElementSibling) an(e);
+    });
+    each('.tile',function(t){
+      var h=t.querySelector('h3 .vi');
+      var s=h?h.textContent.trim():'';
+      if(s==='Định cư'||/189|186|858|Gia đình –|[Bb]ảng điểm/.test(s)||t.querySelector('a[href$="#dinhcu"]')) an(t);
+    });
+    var re=/[Đđ]ịnh cư|thường trú|quốc tịch|[Tt]hẻ xanh|Express Entry|[Bb]ảng điểm|[Tt]hẩm định tay nghề|189, 190|482, 186|NIV/;
+    each('.tile dd',function(e){
+      var v=e.querySelector('.vi')||e, k=e.previousElementSibling;
+      if(re.test(v.textContent)){an(e); if(k&&k.tagName==='DT') an(k)}
+    });
+    each('#faq-s .card',function(e){if(/xin định cư|đường xin thẻ xanh/.test(e.textContent)) an(e)});
+    each('#news-s .card,#news-s li,#faq-s details,details.vc',function(e){
+      var h=e.querySelector('summary,b,h3'), v=h&&(h.querySelector('.vi')||h);
+      if(v&&re.test(v.textContent)) an(e);
+    });
   });
 })();
 
