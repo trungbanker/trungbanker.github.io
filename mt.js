@@ -40,6 +40,7 @@
     if(nuoc&&dong.indexOf(nuoc)>=0){
       sel.push('a[href="#dinhcu"]','a[href="#settle"]');
       if(page&&page!=='uc') sel.push('#prep-s','a[href="#prep-s"]');
+      if(page&&page!=='uc') sel.push('#news-s:has(.card):not(:has(.card:not(.mt-an)))','body:has(#news-s .card):not(:has(#news-s .card:not(.mt-an))) a[href="#news-s"]');
     }
     st.textContent=sel.join(',')+'{display:none!important}'+(see?bar:'');
   }else{
@@ -85,6 +86,12 @@
     each('#news-s .card,#news-s li,#faq-s details,details.vc',function(e){
       var h=e.querySelector('summary,b,h3'), v=h&&(h.querySelector('.vi')||h);
       if(v&&re.test(v.textContent)) an(e);
+    });
+    /* mục Tin mới không còn tin nào thì ẩn luôn tiêu đề và nút trên menu */
+    each('h2#news,h2#moi',function(h){
+      var con=0;
+      for(var e=h.nextElementSibling;e&&e.tagName!=='H2'&&!/^(nt|note)$/.test(e.className);e=e.nextElementSibling) if(!e.classList.contains('mt-an')) con++;
+      if(!con){an(h); each('a[href="#'+h.id+'"]',an)}
     });
   });
 })();
