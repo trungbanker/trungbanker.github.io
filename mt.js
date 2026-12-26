@@ -4,7 +4,7 @@
    Đóng cả trang để bảo trì: đổi BAOTRI thành true.
    Xem tất cả: ?xemtruoc=1 ; xem như khách: ?xemtruoc=0 */
 (function(){
-  var BAOTRI=false;
+  var BAOTRI=true;
   var TATDC=true;
   var NUOCMO=['uc']; /* nước đang hiển thị (mọi nội dung), với mọi người; mở thêm: thêm mã vào đây */
   window.TB_MO=NUOCMO;
@@ -58,7 +58,7 @@
       var d=document.createElement('div');
       d.id=chan?'mt':'mtbar';
       d.innerHTML=!chan
-        ?(TATDC?'Đang xem trước. Mục Định cư chỉ mở cho: '+DUYET.join(', ')+'. ':dong.length?'Đang xem toàn bộ. Khách chưa thấy mục Định cư của nước chưa duyệt. ':'Đang xem trước. Khách đang thấy toàn bộ trang. ')+'<a href="?xemtruoc=0">Xem như khách</a>'
+        ?(BAOTRI?'Đang xem bằng link quản trị. Khách đang thấy trang tạm đóng. ':TATDC?'Đang xem trước. Mục Định cư chỉ mở cho: '+DUYET.join(', ')+'. ':dong.length?'Đang xem toàn bộ. Khách chưa thấy mục Định cư của nước chưa duyệt. ':'Đang xem trước. Khách đang thấy toàn bộ trang. ')+'<a href="?xemtruoc=0">Xem như khách</a>'
         :'<b>TRUNG BANKER</b><p>Nội dung đang được cập nhật. Vui lòng quay lại sau.</p><p lang="en">We are updating this page. Please check back soon.</p><p lang="zh-CN">网页正在更新，请稍后再访问。</p><p lang="fr">Page en cours de mise à jour. Merci de revenir bientôt.</p><p style="margin-top:24px"><a href="/" style="display:inline-block;padding:12px 22px;border-radius:12px;background:#b8914a;color:#0a1f3d;font-weight:700;text-decoration:none">Về trang chủ</a></p>';
       document.body.appendChild(d);
     }
