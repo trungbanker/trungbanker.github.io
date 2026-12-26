@@ -103,8 +103,13 @@ S.funds=[{"vi": ["Quy định chung", "Để chắc chắn, nên mua ngoại t�
 delete S.rules;
 S.faq=S.faq.filter(c=>!/^Rút tiết kiệm/.test(c.vi[0]));
 S.purposes.forEach(c=>{
-  const drop=/^Trợ cấp/.test(c.vi[0])?/^Thân nhân đang học/:/^Định cư/.test(c.vi[0])?/^(Chỉ tính tài sản|Tiền đầu tư)/:null;
-  if(!drop) return;
+  /* không đề cập chuyển tiền đầu tư */
+  const cut={vi:/\s*Tiền đầu tư[^.]*\./,en:/\s*Money invested[^.]*\./,zh:/为取得居留权或国籍的投资款[^。]*。/,fr:/\s*L'argent investi[^.]*\./,py:/[^.。]*tóuzī[^.。]*[.。]/i};
+  for(const l in cut) if(c[l]&&c[l][1]) c[l][1]=c[l][1].replace(cut[l],"");
+  const inv=/^(Lợi nhuận của nhà đầu tư|Tiền đầu tư)/, iv=c.vi[3]?c.vi[3].map((v,i)=>inv.test(v)?i:-1).filter(i=>i>=0):[];
+  if(iv.length) for(const l of ["vi","en","zh","py","fr"]) if(c[l]&&c[l][3]) c[l][3]=c[l][3].filter((v,i)=>!iv.includes(i));
+  const drop=/^Trợ cấp/.test(c.vi[0])?/^Thân nhân đang học/:/^Định cư/.test(c.vi[0])?/^Chỉ tính tài sản/:null;
+  if(!drop||!c.vi[3]) return;
   const at=c.vi[3].map((v,i)=>drop.test(v)?i:-1).filter(i=>i>=0), keep=a=>a.filter((v,i)=>!at.includes(i));
   c.py[3]=keep(c.py[3]);["vi","en","zh","fr"].forEach(l=>c[l][3]=keep(c[l][3]));
 });
