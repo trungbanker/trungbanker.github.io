@@ -188,7 +188,7 @@ DD.de=[["duc/#facts-s","oV"],["duc/#steps-s","oS"],["duc/#prep-s","oM"]];T.vi.cD
 DD.sg=[["singapore/#facts-s","oV"],["singapore/#steps-s","oS"],["singapore/#prep-s","oM"]];T.vi.cSg="Singapore";T.en.cSg="Singapore";T.zh.cSg="新加坡";T.fr.cSg="Singapour";
 DD.ca=[["tong-quan-canada/","oH"],["kham-pha-canada/","oKp-canada"],["chi-tiet-canada/#visa","oV"],["du-hoc-canada/","oS"],["chi-tiet-canada/#settle","oM"],["chi-tiet-canada/","oD"]];T.vi.cCa="Canada";T.en.cCa="Canada";T.zh.cCa="加拿大";T.fr.cCa="Canada";
 DD.uk=[["tong-quan-anh/","oH"],["kham-pha-anh/","oKp-anh"],["chi-tiet-anh/#visa","oV"],["du-hoc-anh/","oS"],["chi-tiet-anh/#settle","oM"],["chi-tiet-anh/","oD"]];
-DD.us=[["tong-quan-my/","oH"],["chi-tiet-my/#visa","oV"],["du-hoc-my/","oS"],["chi-tiet-my/#settle","oM"],["chi-tiet-my/","oD"]];
+DD.us=[["tong-quan-my/","oH"],["kham-pha-my/","oKp-my"],["chi-tiet-my/#visa","oV"],["du-hoc-my/","oS"],["chi-tiet-my/#settle","oM"],["chi-tiet-my/","oD"]];
 DD.fr=[["tong-quan-phap/","oH"],["kham-pha-phap/","oKp-phap"],["chi-tiet-phap/#visa","oV"],["du-hoc-phap/","oS"],["chi-tiet-phap/#settle","oM"],["chi-tiet-phap/","oD"]];
 DD.de=[["tong-quan-duc/","oH"],["kham-pha-duc/","oKp-duc"],["chi-tiet-duc/#visa","oV"],["du-hoc-duc/","oS"],["chi-tiet-duc/#settle","oM"],["chi-tiet-duc/","oD"]];
 DD.sg=[["tong-quan-singapore/","oH"],["kham-pha-singapore/","oKp-singapore"],["chi-tiet-singapore/#visa","oV"],["du-hoc-singapore/","oS"],["chi-tiet-singapore/#settle","oM"],["chi-tiet-singapore/","oD"]];
