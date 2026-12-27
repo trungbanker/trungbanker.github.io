@@ -153,6 +153,7 @@ function draw(){
  $("menu").textContent="";
  for(const [k,id] of [["dc",""],["ct",""],["services","services-s"],["about","about-s"],["contact","contact"]]){if(!id){$("menu").append(ddBtn(k,t));continue}const a=el("a","",t[k]);a.href="#"+id;$("menu").append(a)}
  {const a=el("a","",t.bl);a.href="ban-le/";$("menu").insertBefore(a,$("menu").children[2])}
+ {const a=el("a","","FDI - Foreign Direct Investment");a.href="fdi/";$("menu").insertBefore(a,$("menu").children[3])}
  for(const k in S){const box=$(k);if(!box)continue;box.textContent="";
   S[k].forEach((c,i)=>{const card=el("div",k==="hero"?"":"card");
    if(k==="rules"&&FIG[i])card.append(el("div","fig",FIG[i][main]));
