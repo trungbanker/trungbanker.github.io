@@ -22,7 +22,7 @@
   var path=location.pathname.replace(/index\.html$/,'');
   var seg=path.split('/')[1]||'';
   var page=ALL.indexOf(seg)>=0?seg:'';
-  var nuoc=page||(seg==='uc-chi-tiet'?'uc':(seg.match(/^(?:chi-tiet|tong-quan|visa|du-hoc|dinh-cu|kham-pha)-(.+)$/)||[])[1]||'');
+  var nuoc=page||(seg==='uc-chi-tiet'?'uc':(seg.match(/^(?:chi-tiet|tong-quan|visa|du-hoc|dinh-cu|kham-pha|du-lich)-(.+)$/)||[])[1]||'');
   var DUYETQT=['new-zealand','canada','anh','my','phap','duc','singapore']; /* Định cư chỉ quản trị xem; duyệt cho khách: chuyển mã sang DUYET */
   var dong=ALL.filter(function(c){return DUYET.indexOf(c)<0&&!(see&&DUYETQT.indexOf(c)>=0)});
   var chan=TATHET||(!see&&BAOTRI)||(seg==='dinh-cu-my'&&dong.indexOf('my')>=0&&(TATDC||!see));
