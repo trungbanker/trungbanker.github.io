@@ -144,6 +144,10 @@ C(["7. Tính tổng chi phí","Tổng tiền cần có = số ngoại tệ × t�
 S.study.push(...add);
 Object.assign(T.vi,{docsOnly:"Xem giấy tờ"});Object.assign(T.en,{docsOnly:"Documents"});Object.assign(T.zh,{docsOnly:"查看文件"});Object.assign(T.fr,{docsOnly:"Pièces à fournir"});
 T.vi.bl="Ngân hàng bán lẻ";T.en.bl="Retail banking";T.zh.bl="零售银行";T.fr.bl="Banque de détail";
+/* clip tiếng Việt đặt cạnh từng mục đích chuyển tiền */
+const CLIP=["du-hoc", "chua-benh", "cong-tac", "phi", "tro-cap", "thua-ke", "dinh-cu", "thu-nhap"];
+function addClip(x,base){const w=el("div","cl"),t=el("div");[...x.children].slice(1).forEach(n=>t.append(n));const v=el("video");v.controls=true;v.preload="none";v.playsInline=true;v.poster=base+".jpg";v.src=base+".mp4";v.onplay=()=>document.querySelectorAll("video").forEach(o=>{if(o!==v)o.pause()});w.append(t,v);x.append(w)}
+(()=>{const st=document.createElement("style");st.textContent=".card .cl video{display:block;width:100%;max-width:300px;margin:12px auto 0;border-radius:12px;background:#112040;aspect-ratio:9/16}@media(min-width:700px){#purposes .card:has(details[open] video){grid-column:1/-1}.card .cl{display:grid;grid-template-columns:1fr 300px;gap:22px;align-items:start}}";document.head.append(st)})();
 function draw(){
  extra();
  const main=L.find(l=>on[l[0]])[0],t=T[main];
@@ -164,7 +168,7 @@ function draw(){
     if(id==="zh")d.append(el("span","py",c.py[1]));
     if(c[id][2]){const x=el("details");x.open=c.open?!open.has("x"+k+i+id):open.has(k+i+id);x.append(el("summary","",c[id][3].length?t.more:t.docsOnly));
      [[t.docs,2],[t.tips,3]].forEach(([h,n])=>{if(!c[id][n].length)return;x.append(el("b","",h));const u=el("ul");c[id][n].forEach((v,m)=>{const li=el("li","",v);if(id==="zh")li.append(el("span","py",c.py[n][m]));u.append(li)});x.append(u)});
-     x.ontoggle=()=>{if(c.open)x.open?open.delete("x"+k+i+id):open.add("x"+k+i+id);else x.open?open.add(k+i+id):open.delete(k+i+id)};d.append(x)}
+     if(k==="purposes"&&id==="vi"&&CLIP[i])addClip(x,R+"chuyen-tien/clip/"+CLIP[i]);x.ontoggle=()=>{if(!x.open)x.querySelectorAll("video").forEach(v=>v.pause());if(c.open)x.open?open.delete("x"+k+i+id):open.add("x"+k+i+id);else x.open?open.add(k+i+id):open.delete(k+i+id)};d.append(x)}
     row.append(d);
     if(window.speechSynthesis){const b=el("button","say","🔊");b.setAttribute("aria-label",name);b.onclick=()=>say(c[id].flat().join(". "),voice);row.append(b)}
     card.append(row)}
