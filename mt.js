@@ -5,7 +5,7 @@
    Xem tất cả: ?xemtruoc=1 ; xem như khách: ?xemtruoc=0 */
 (function(){
   var TATHET=false; /* tắt cả trang với MỌI người, kể cả link quản trị; mở lại: đổi thành false */
-  var BAOTRI=true;
+  var BAOTRI=false;
   var TATDC=true;
   var NUOCMO=['uc','new-zealand','canada','anh','my','phap','duc','singapore']; /* nước đang hiển thị (mọi nội dung), với mọi người; mở thêm: thêm mã vào đây */
   window.TB_MO=NUOCMO;
