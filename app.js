@@ -144,10 +144,10 @@ C(["7. Tính tổng chi phí","Tổng tiền cần có = số ngoại tệ × t�
 S.study.push(...add);
 Object.assign(T.vi,{docsOnly:"Xem giấy tờ"});Object.assign(T.en,{docsOnly:"Documents"});Object.assign(T.zh,{docsOnly:"查看文件"});Object.assign(T.fr,{docsOnly:"Pièces à fournir"});
 T.vi.bl="Ngân hàng bán lẻ";T.en.bl="Retail banking";T.zh.bl="零售银行";T.fr.bl="Banque de détail";
-/* clip tiếng Việt đặt cạnh từng mục đích chuyển tiền */
+/* clip 4 thứ tiếng đặt cạnh từng mục đích chuyển tiền */
 const CLIP=["du-hoc", "chua-benh", "cong-tac", "phi", "tro-cap", "thua-ke", "dinh-cu", "thu-nhap"];
-function addClip(x,base){const w=el("div","cl"),t=el("div");[...x.children].slice(1).forEach(n=>t.append(n));const v=el("video");v.controls=true;v.preload="none";v.playsInline=true;v.poster=base+".jpg";v.src=base+".mp4?v=2";v.onplay=()=>document.querySelectorAll("video").forEach(o=>{if(o!==v)o.pause()});w.append(t,v);x.append(w)}
-(()=>{const st=document.createElement("style");st.textContent=".card .cl video{display:block;width:100%;max-width:300px;margin:12px auto 0;border-radius:12px;background:#112040;aspect-ratio:9/16}@media(min-width:700px){#purposes .card:has(details[open] video){grid-column:1/-1}.card .cl{display:grid;grid-template-columns:1fr 300px;gap:22px;align-items:start}}";document.head.append(st)})();
+function addClip(x,base,lang){const w=el("div","cl"),t=el("div"),c=el("div"),tabs=el("p","cl-sw");[...x.children].slice(1).forEach(n=>t.append(n));const v=el("video");v.controls=true;v.preload="none";v.playsInline=true;const set=l=>{const f=base+(l==="vi"?"":"-"+l);v.pause();v.poster=f+".jpg";v.src=f+".mp4?v=2";tabs.querySelectorAll("button").forEach(o=>o.setAttribute("aria-pressed",o.dataset.v===l))};for(const [l,n] of [["vi","Tiếng Việt"],["en","English"],["zh","中文"],["fr","Français"]]){const q=el("button","",n);q.type="button";q.dataset.v=l;q.lang=l;q.onclick=()=>{if(q.getAttribute("aria-pressed")!=="true")set(l)};tabs.append(q)}set(lang);v.onplay=()=>document.querySelectorAll("video").forEach(o=>{if(o!==v)o.pause()});c.append(tabs,v);w.append(t,c);x.append(w)}
+(()=>{const st=document.createElement("style");st.textContent=".cl-sw{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin:12px 0 0}.cl-sw button{font:inherit;font-size:.82rem;padding:5px 9px;border:1px solid #8888;border-radius:20px;background:transparent;color:inherit;cursor:pointer}.cl-sw button[aria-pressed=true]{background:#112040;color:#fff}.card .cl video{display:block;width:100%;max-width:300px;margin:12px auto 0;border-radius:12px;background:#112040;aspect-ratio:9/16}@media(min-width:700px){#purposes .card:has(details[open] video){grid-column:1/-1}.card .cl{display:grid;grid-template-columns:1fr 300px;gap:22px;align-items:start}}";document.head.append(st)})();
 function draw(){
  extra();
  const main=L.find(l=>on[l[0]])[0],t=T[main];
@@ -169,7 +169,7 @@ function draw(){
     if(id==="zh")d.append(el("span","py",c.py[1]));
     if(c[id][2]){const x=el("details");x.open=c.open?!open.has("x"+k+i+id):open.has(k+i+id);x.append(el("summary","",c[id][3].length?t.more:t.docsOnly));
      [[t.docs,2],[t.tips,3]].forEach(([h,n])=>{if(!c[id][n].length)return;x.append(el("b","",h));const u=el("ul");c[id][n].forEach((v,m)=>{const li=el("li","",v);if(id==="zh")li.append(el("span","py",c.py[n][m]));u.append(li)});x.append(u)});
-     if(k==="purposes"&&id==="vi"&&CLIP[i])addClip(x,R+"chuyen-tien/clip/"+CLIP[i]);x.ontoggle=()=>{if(!x.open)x.querySelectorAll("video").forEach(v=>v.pause());if(c.open)x.open?open.delete("x"+k+i+id):open.add("x"+k+i+id);else x.open?open.add(k+i+id):open.delete(k+i+id)};d.append(x)}
+     if(k==="purposes"&&id===main&&CLIP[i])addClip(x,R+"chuyen-tien/clip/"+CLIP[i],main);x.ontoggle=()=>{if(!x.open)x.querySelectorAll("video").forEach(v=>v.pause());if(c.open)x.open?open.delete("x"+k+i+id):open.add("x"+k+i+id);else x.open?open.add(k+i+id):open.delete(k+i+id)};d.append(x)}
     row.append(d);
     if(window.speechSynthesis){const b=el("button","say","🔊");b.setAttribute("aria-label",name);b.onclick=()=>say(c[id].flat().join(". "),voice);row.append(b)}
     card.append(row)}
