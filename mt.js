@@ -10,7 +10,7 @@
   var NUOCMO=['uc','new-zealand','canada','anh','my','phap','duc','singapore']; /* nước đang hiển thị (mọi nội dung), với mọi người; mở thêm: thêm mã vào đây */
   window.TB_MO=NUOCMO;
   var TAMDONG=[]; /* trang tạm đóng với mọi người; mở lại: xóa tên khỏi danh sách */
-  var DUYET=['uc'];
+  var DUYET=['uc','my','anh','phap','new-zealand','canada','duc','singapore'];
   var ALL=['uc','my','anh','phap','new-zealand','canada','duc','singapore'];
   var q=(location.search.match(/[?&]xemtruoc=([01])/)||[])[1], see=q==='1';
   try{
