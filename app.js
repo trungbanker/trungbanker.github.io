@@ -82,6 +82,7 @@ const DD={uk:[["anh/#facts-s","oV"],["anh/#steps-s","oS"],["anh/#prep-s","oM"]],
 DD.nz=[["tong-quan-new-zealand/","oH"],["kham-pha-new-zealand/","oKp-new-zealand"],["chi-tiet-new-zealand/#visa","oV"],["du-hoc-new-zealand/","oS"],["chi-tiet-new-zealand/#settle","oM"],["chi-tiet-new-zealand/","oD"]];
 let ddFrom=null,ddY=0;
 function ddItems(k,t){
+ if(k==="cfa")return [["cfa-lm1/","Economics Vol.2 - LM1"]];
  if(k==="dc")return CTRY.map(c=>({name:t[c[0]],links:DD[c[1]].map(([h,o])=>[h,t[o]])}));
  if(k==="ct")return [["#purposes-s",t.purposes],["#funds-s",t.ddnt],["#study-s",t.ctStudy],["#faq-s",t.faq]];if(k!=="pp"&&k!=="nt")return DD[k].map(([h,o])=>[h,t[o]]);
  const m=(L.find(l=>on[l[0]])||L[0])[0];if(k==="nt")return [["#funds-s",t.ppAll]].concat(S.funds.map((c,i)=>["#nt-"+i,c[m][0]]));
@@ -159,6 +160,7 @@ function draw(){
  {const a=el("a","",t.bl);a.href="ban-le/";$("menu").insertBefore(a,$("menu").children[2])}
  {const a=el("a","","FDI - Foreign Direct Investment");a.href="fdi/";$("menu").insertBefore(a,$("menu").children[3])}
  {const a=el("a","","FDI INSIGHT");a.href="fdi-insight/";$("menu").insertBefore(a,$("menu").children[4])}
+ {const x=ddBtn("cfa",t);$("menu").insertBefore(x,$("menu").children[5])}
  for(const k in S){const box=$(k);if(!box)continue;box.textContent="";
   S[k].forEach((c,i)=>{const card=el("div",k==="hero"?"":"card");
    if(k==="rules"&&FIG[i])card.append(el("div","fig",FIG[i][main]));
@@ -218,3 +220,4 @@ for(const [id] of L){const b=el("button","",{vi:"VI",en:"EN",zh:"中文",fr:"FR"
 draw();
 function pad(){const h=document.querySelector(".top");if(getComputedStyle(h).position==="sticky")document.documentElement.style.scrollPaddingTop=h.offsetHeight+8+"px"}pad();addEventListener("load",pad);addEventListener("resize",pad);
 if(location.hash){const x=document.getElementById(location.hash.slice(1));if(x)x.scrollIntoView()}
+for(const l in T)T[l].ddcfa="CFA";draw();
